@@ -1,9 +1,9 @@
 {
- "version": "0.9.2",
+ "version": "0.9.3",
  "date": "2026-12-21",
  "windows": {
-  "file": "https://github.com/MyFolioDex/FolioDex/releases/download/v0.9.2/FolioDex-0.9.2-windows.zip",
-  "size": 19927198,
-  "sha256": "71091b456bd2d7600dc1d6228fbfe82d2fbf3c3843f0068cb0f8d51fb4ceb373"
+  "file": "https://github.com/MyFolioDex/FolioDex/releases/download/v0.9.3/FolioDex-0.9.3-windows.zip",
+  "size": 19928083,
+  "sha256": "9cce87cae1c615b18a0c456deae8899e90ebb3bac623eaa9d1f325a1eabfdef4"
  }
 }
