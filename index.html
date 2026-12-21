@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FolioDex: your card collection, page by page</title>
+<meta name="description" content="FolioDex is a free program for Pokémon trading cards: collection and wishlist, binder planner, photo scanner, grading tool and image combiner. Everything stays on your computer.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="site.css">
+<script>try{document.documentElement.lang=localStorage.getItem('fdx.lang')==='de'?'de':'en'}catch(e){}</script>
+</head>
+<body>
+<header class="wrap top">
+ <a class="brand" href="./" aria-label="FolioDex"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect x="16" y="16" width="224" height="224" rx="52" fill="#221d16"/><rect x="64" y="54" width="50" height="148" rx="12" fill="#fbf5e6"/><rect x="124" y="54" width="74" height="50" rx="12" fill="#f4a938"/><rect x="124" y="114" width="54" height="42" rx="12" fill="#58c9a0"/></svg><svg class="word" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="73 -700 3838 714"><path fill="currentColor" d="M73 0V-700H505V-602H181V-400H479V-302H181V0ZM819 14Q745 14 687.5 -16.5Q630 -47 597 -104Q564 -161 564 -239V-254Q564 -332 597 -388.5Q630 -445 687.5 -476Q745 -507 819 -507Q893 -507 951 -476Q1009 -445 1042 -388.5Q1075 -332 1075 -254V-239Q1075 -161 1042 -104Q1009 -47 951 -16.5Q893 14 819 14ZM819 -78Q887 -78 929.5 -121.5Q972 -165 972 -242V-251Q972 -328 930 -371.5Q888 -415 819 -415Q752 -415 709.5 -371.5Q667 -328 667 -251V-242Q667 -165 709.5 -121.5Q752 -78 819 -78ZM1183 0V-700H1286V0ZM1419 0V-493H1522V0ZM1471 -560Q1441 -560 1420.5 -579.5Q1400 -599 1400 -630Q1400 -661 1420.5 -680.5Q1441 -700 1471 -700Q1502 -700 1522 -680.5Q1542 -661 1542 -630Q1542 -599 1522 -579.5Q1502 -560 1471 -560ZM1886 14Q1812 14 1754.5 -16.5Q1697 -47 1664 -104Q1631 -161 1631 -239V-254Q1631 -332 1664 -388.5Q1697 -445 1754.5 -476Q1812 -507 1886 -507Q1960 -507 2018 -476Q2076 -445 2109 -388.5Q2142 -332 2142 -254V-239Q2142 -161 2109 -104Q2076 -47 2018 -16.5Q1960 14 1886 14ZM1886 -78Q1954 -78 1996.5 -121.5Q2039 -165 2039 -242V-251Q2039 -328 1997 -371.5Q1955 -415 1886 -415Q1819 -415 1776.5 -371.5Q1734 -328 1734 -251V-242Q1734 -165 1776.5 -121.5Q1819 -78 1886 -78Z"/><path fill="currentColor" d="M2220 0V-116H2312V-584H2220V-700H2508Q2649 -700 2722.5 -628.5Q2796 -557 2796 -416V-284Q2796 -143 2722.5 -71.5Q2649 0 2508 0ZM2444 -120H2510Q2590 -120 2627 -162Q2664 -204 2664 -280V-420Q2664 -497 2627 -538.5Q2590 -580 2510 -580H2444ZM3116 14Q3042 14 2985.5 -17.5Q2929 -49 2897.5 -106.5Q2866 -164 2866 -242V-254Q2866 -332 2897 -389.5Q2928 -447 2984 -478.5Q3040 -510 3114 -510Q3187 -510 3241 -477.5Q3295 -445 3325 -387.5Q3355 -330 3355 -254V-211H2994Q2996 -160 3032 -128Q3068 -96 3120 -96Q3173 -96 3198 -119Q3223 -142 3236 -170L3339 -116Q3325 -90 3298.5 -59.5Q3272 -29 3228 -7.5Q3184 14 3116 14ZM2995 -305H3227Q3223 -348 3192.5 -374Q3162 -400 3113 -400Q3062 -400 3032 -374Q3002 -348 2995 -305ZM3371 0 3551 -250 3373 -496H3519L3632 -331H3650L3763 -496H3909L3731 -250L3911 0H3763L3650 -167H3632L3519 0Z"/></svg></a>
+ <div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+ </div>
+</header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <h1><span lang="de">Deine Sammlung, Seite für Seite.</span><span lang="en">Your collection, page by page.</span></h1>
+  <p class="lead" lang="de">FolioDex ist ein kostenloses Programm für Pokémon-Sammelkarten. Du hältst fest, welche Karten du hast und welche dir fehlen, blätterst durch deine Ordner wie durch einen echten Binder und planst neue Seiten, bevor du kaufst. Deine Daten bleiben auf deinem Computer.</p>
+  <p class="lead" lang="en">FolioDex is a free program for Pokémon trading cards. You note which cards you have and which you are missing, flip through your binders as you would through real ones, and plan new pages before you buy. Your data stays on your computer.</p>
+  <div class="get">
+   <a class="btn" id="dl" aria-disabled="true"><span lang="de" id="dlDe">Download folgt in Kürze</span><span lang="en" id="dlEn">Download coming soon</span></a>
+   <p class="meta" id="dlMeta" hidden><span lang="de" id="metaDe"></span><span lang="en" id="metaEn"></span></p>
+  </div>
+  <p class="fine" lang="de">Für Windows 10 und 11, auf Deutsch und Englisch. Installieren musst du nichts. Eine Fassung für den Mac ist in Vorbereitung.</p>
+  <p class="fine" lang="en">For Windows 10 and 11, in English and German. There is nothing to install. A version for the Mac is being prepared.</p>
+  <noscript><p class="fine">The download button and the German version need JavaScript. Without it, write to supportfoliodex@gmail.com.</p></noscript>
+ </div>
+ <div class="binder" aria-hidden="true"><div class="pockets"><span class="pk"></span><span class="pk m"></span><span class="pk x"></span><span class="pk m"></span><span class="pk d"></span><span class="pk"></span><span class="pk x"></span><span class="pk m"></span><span class="pk"></span></div></div>
+</div>
+
+<div class="sheet"><div class="wrap">
+
+<section>
+ <h2><span lang="de">Was FolioDex kann</span><span lang="en">What FolioDex does</span></h2>
+ <dl class="can">
+  <div><dt><span lang="de">Meine Sammlung und Wunschliste</span><span lang="en">My collection and wishlist</span></dt>
+   <dd><span lang="de">Jede Karte einmal eintragen, mit Sprache, Zustand und Anzahl. Die Wunschliste zeigt, was dir fehlt, damit du nichts doppelt kaufst. Proxys lassen sich als solche markieren.</span><span lang="en">Enter each card once, with language, condition and count. The wishlist shows what you are missing, so you don't buy doubles. Proxies can be marked as such.</span></dd></div>
+  <div><dt><span lang="de">Kartenkatalog mit Suche</span><span lang="en">Card catalogue with search</span></dt>
+   <dd><span lang="de">Karten und Sets in mehreren Sprachen finden, auch japanische. Der Katalog liegt auf deinem PC und wird im Hintergrund aktuell gehalten.</span><span lang="en">Find cards and sets in several languages, Japanese ones too. The catalogue is kept on your PC and brought up to date in the background.</span></dd></div>
+  <div><dt><span lang="de">Sets im Blick</span><span lang="en">Your sets at a glance</span></dt>
+   <dd><span lang="de">Für jedes Set, das du sammelst: wie weit du bist, was fehlt und was es noch kostet.</span><span lang="en">For every set you collect: how far you are, what is missing and what it still costs.</span></dd></div>
+  <div><dt><span lang="de">Sealed-Produkte</span><span lang="en">Sealed products</span></dt>
+   <dd><span lang="de">Booster-Displays, Elite Trainer Boxen, Tins und Pokémon-Center-Boxen führst du neben den Einzelkarten.</span><span lang="en">Keep booster boxes, Elite Trainer Boxes, tins and Pokémon Center boxes next to your single cards.</span></dd></div>
+  <div><dt><span lang="de">Blättern wie im Binder</span><span lang="en">Flip through it like a binder</span></dt>
+   <dd><span lang="de">Große Kartenbilder auf Seiten mit 3 × 3 oder 4 × 4 Fächern, in einem eigenen Fenster zum Durchblättern.</span><span lang="en">Large card pictures on pages with 3 × 3 or 4 × 4 pockets, in a window of their own to flip through.</span></dd></div>
+  <div><dt><span lang="de">Binder-Planer</span><span lang="en">Binder Planner</span></dt>
+   <dd><span lang="de">Stell neue Binder am Bildschirm zusammen, zieh Karten an ihren Platz und sieh sofort, welche Fächer noch leer sind. Auch mit eigenen Kunst-Einlagen zwischen den Karten.</span><span lang="en">Put new binders together on screen, drag cards into place and see at once which pockets are still empty. With your own art inserts between the cards, if you like.</span></dd></div>
+  <div><dt><span lang="de">Werte, wenn du sie willst</span><span lang="en">Values, if you want them</span></dt>
+   <dd><span lang="de">Einblicke, Preisbewegungen und Preisverlauf zeigen, was deine Sammlung wert ist und wie sie sich entwickelt. In den Einstellungen schaltest du die Werte ein oder aus.</span><span lang="en">Insights, price movers and price history show what your collection is worth and how it develops. You switch the values on or off in the settings.</span></dd></div>
+  <div><dt><span lang="de">Freunde und Profile</span><span lang="en">Friends and profiles</span></dt>
+   <dd><span lang="de">Tauscht eure Sammlungen als Datei aus und seht, wer was hat. Im selben Haushalt bekommt jeder sein eigenes Profil. Ohne Konto und ohne Server dazwischen.</span><span lang="en">Swap your collections as a file and see who has what. In one household everybody gets a profile of their own. No account and no server in between.</span></dd></div>
+  <div><dt><span lang="de">News zu neuen Kartenprodukten</span><span lang="en">News about new card products</span></dt>
+   <dd><span lang="de">Neue Sets, Promos und Pokémon-Center-Boxen aus mehreren Quellen. Preisrekorde, Turniere und Merch bleiben draußen.</span><span lang="en">New sets, promos and Pokémon Center boxes from several sources. Record prices, tournaments and merch stay out.</span></dd></div>
+  <div><dt><span lang="de">Alles bleibt bei dir</span><span lang="en">Everything stays with you</span></dt>
+   <dd><span lang="de">Kein Benutzerkonto, keine Werbung, keine Nutzungsdaten. Sammlung, Fotos und die täglichen Backups liegen im FolioDex-Ordner auf deinem PC.</span><span lang="en">No user account, no adverts, no usage data. Your collection, photos and the daily backups lie in the FolioDex folder on your PC.</span></dd></div>
+ </dl>
+</section>
+
+<section class="tools">
+ <h2><span lang="de">Die Werkzeuge</span><span lang="en">The tools</span></h2>
+ <dl class="can">
+  <div><dt><span lang="de">Foto-Scanner</span><span lang="en">Photo scanner</span></dt>
+   <dd><span lang="de">Fotografiere eine Binderseite. FolioDex liest die Karten aus und schlägt sie zum Eintragen vor. Das klappt mit Karten in lateinischer Schrift.</span><span lang="en">Take a photo of a binder page. FolioDex reads the cards and suggests them for your list. This works for cards in Latin script.</span></dd></div>
+  <div><dt><span lang="de">Grading-Tool</span><span lang="en">Grading Tool</span></dt>
+   <dd><span lang="de">Lade ein Kartenfoto oder füge es direkt aus einem Angebot ein. Das Tool schätzt den Zustand, misst die Zentrierung und macht Kratzer, Knicke und weiße Kanten sichtbar, auf Wunsch im Vergleich mit einem sauberen Scan derselben Karte.</span><span lang="en">Load a card photo or paste it straight from a listing. The tool estimates the condition, measures the centering and brings out scratches, creases and whitening, compared with a clean scan of the same card if you like.</span></dd></div>
+  <div><dt><span lang="de">Bild-Kombinierer</span><span lang="en">Image combiner</span></dt>
+   <dd><span lang="de">Vorder- und Rückseite zuschneiden und zu einem Bild zusammenfügen, fertig für dein Verkaufsangebot. Die Bilder liegen nach Datum sortiert in einem Ordner.</span><span lang="en">Crop front and back and join them into one picture, ready for your listing. The pictures are kept in a folder, sorted by date.</span></dd></div>
+  <div><dt><span lang="de">Handy als Kamera</span><span lang="en">Your phone as the camera</span></dt>
+   <dd><span lang="de">Im WLAN zu Hause schickt dein Handy Kartenfotos direkt an FolioDex, ohne Kabel und ohne Cloud.</span><span lang="en">On your Wi-Fi at home your phone sends card photos straight to FolioDex, without a cable and without a cloud.</span></dd></div>
+  <div><dt><span lang="de">Druckvorlagen</span><span lang="en">Print sheets</span></dt>
+   <dd><span lang="de">Kunst-Einlagen für deine Binderseiten als Druckdatei mit Beschnitt und Schnittmarken, mehrere pro Bogen auf A4, A3 oder SRA3. Dazu Platzhalter für Karten, die noch fehlen.</span><span lang="en">Art inserts for your binder pages as a print file with bleed and crop marks, several per sheet on A4, A3 or SRA3. And placeholders for cards that are still missing.</span></dd></div>
+  <div><dt><span lang="de">Export und Import</span><span lang="en">Export and import</span></dt>
+   <dd><span lang="de">Sammlung als CSV-Tabelle oder Backup-Datei sichern und wieder einlesen.</span><span lang="en">Save your collection as a CSV table or a backup file, and read it in again.</span></dd></div>
+ </dl>
+</section>
+
+<section>
+ <h2><span lang="de">So startest du</span><span lang="en">How to start</span></h2>
+ <ol class="steps">
+  <li><b><span lang="de">ZIP-Datei entpacken</span><span lang="en">Unpack the ZIP file</span></b><span class="t"><span lang="de">Die heruntergeladene Datei komplett entpacken, zum Beispiel auf den Desktop.</span><span lang="en">Unpack the whole downloaded file, for example onto the desktop.</span></span></li>
+  <li><b><span lang="de">„Start FolioDex.bat“ doppelklicken</span><span lang="en">Double-click “Start FolioDex.bat”</span></b><span class="t"><span lang="de">FolioDex öffnet sich in einem eigenen Fenster.</span><span lang="en">FolioDex opens in a window of its own.</span></span></li>
+  <li><b><span lang="de">Sammlernamen eingeben</span><span lang="en">Enter your collector name</span></b><span class="t"><span lang="de">Auf Wunsch legt FolioDex dabei ein Symbol auf den Desktop und ins Startmenü.</span><span lang="en">If you like, FolioDex puts an icon on the desktop and in the Start menu at the same time.</span></span></li>
+ </ol>
+ <p class="note" lang="de">Windows kann beim ersten Start nachfragen, weil das Programm aus dem Internet kommt und keine gekaufte Signatur trägt. Beim ersten Start lädt FolioDex außerdem die Kartenlisten. Das braucht Internet und dauert ein paar Minuten.</p>
+ <p class="note" lang="en">Windows may ask at the first start, because the program comes from the internet and carries no bought signature. At the first start FolioDex also loads the card lists. That needs internet and takes a few minutes.</p>
+</section>
+
+<section class="two">
+ <div>
+  <h2><span lang="de">Das Original</span><span lang="en">The original</span></h2>
+  <p lang="de">FolioDex gibt es nur auf dieser Seite. Jedes Paket ist versiegelt: Wurden Programmdateien verändert, startet es nicht.</p>
+  <p lang="en">FolioDex is available only on this page. Every package is sealed: when program files were changed, it does not start.</p>
+  <div id="sumBox" hidden>
+   <p lang="de">Wenn du sichergehen willst, vergleiche die Prüfsumme (SHA-256) der heruntergeladenen Datei:</p>
+   <p lang="en">To be sure, compare the checksum (SHA-256) of the downloaded file:</p>
+   <p class="sum" id="sum"></p>
+   <p class="note" lang="de" style="margin-top:0">Windows zeigt sie in der PowerShell mit <code>Get-FileHash</code> und dem Dateinamen an.</p>
+   <p class="note" lang="en" style="margin-top:0">Windows shows it in PowerShell with <code>Get-FileHash</code> and the file name.</p>
+  </div>
+ </div>
+ <div>
+  <h2><span lang="de">Das Projekt unterstützen</span><span lang="en">Support the project</span></h2>
+  <p lang="de">Ich bin Benjamin und sammle selbst. FolioDex ist als Werkzeug für meine eigenen Karten entstanden, weil ich eine kostenlose Alternative zu den bezahlten Diensten wollte. Es bleibt kostenlos. Wenn es dir gefällt, kannst du das Projekt freiwillig unterstützen.</p>
+  <p lang="en">I am Benjamin, a collector myself. FolioDex started as a tool for my own cards, because I wanted a free alternative to the paid services. It stays free. If you like it, you can support the project voluntarily.</p>
+  <div class="row">
+   <a class="btn quiet" href="https://paypal.me/FolioDex" rel="noopener"><span lang="de">Mit PayPal unterstützen</span><span lang="en">Support with PayPal</span></a>
+   <a class="btn quiet" href="https://ko-fi.com/foliodex" rel="noopener">Ko-fi</a>
+  </div>
+  <p class="note" lang="de">Eine Frage oder einen Fehler gefunden? Schreib an <a href="mailto:supportfoliodex@gmail.com">supportfoliodex@gmail.com</a>.</p>
+  <p class="note" lang="en">A question, or found a mistake? Write to <a href="mailto:supportfoliodex@gmail.com">supportfoliodex@gmail.com</a>.</p>
+ </div>
+</section>
+
+</div></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <nav aria-label="Legal">
+  <a href="LICENSE.txt"><span lang="de">Lizenz</span><span lang="en">Licence</span></a>
+  <a href="impressum.html"><span lang="de">Impressum und Datenschutz</span><span lang="en">Imprint and privacy</span></a>
+  <a href="mailto:supportfoliodex@gmail.com"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+ </nav>
+ <p lang="de">FolioDex ist ein privates, inoffizielles Fanprojekt. Es steht in keiner Verbindung zu Nintendo, The Pokémon Company, Creatures Inc. oder GAME FREAK inc. und wird von ihnen weder unterstützt noch geprüft. Pokémon, die Kartennamen und die Kartenbilder sind Marken und urheberrechtlich geschützte Werke ihrer Inhaber.</p>
+ <p lang="en">FolioDex is a private, unofficial fan project. It is not affiliated with, endorsed or checked by Nintendo, The Pokémon Company, Creatures Inc. or GAME FREAK inc. Pokémon, the card names and the card pictures are trademarks and copyrighted works of their owners.</p>
+ <p>© 2026 Benjamin F.</p>
+</div></footer>
+
+<script>
+(function(){
+ 'use strict';
+ var D=document,$=function(i){return D.getElementById(i)};
+ function lang(l){D.documentElement.lang=l;[].forEach.call(D.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});
+  D.title=l==='de'?'FolioDex: deine Kartensammlung, Seite für Seite':'FolioDex: your card collection, page by page'}
+ [].forEach.call(D.querySelectorAll('.lang button'),function(b){b.onclick=function(){var l=b.getAttribute('data-lang');lang(l);try{localStorage.setItem('fdx.lang',l)}catch(e){}}});
+ lang(D.documentElement.lang==='de'?'de':'en');
+ // the download: tools/build_release.py --website writes version.json next to this page
+ fetch('version.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){
+  var w=v&&v.windows;if(!w||!/^download\/[\w.\-]+\.zip$/.test(w.file||'')||!/^\d+\.\d+\.\d+$/.test(v.version||''))return;
+  var a=$('dl'),mb=(w.size/1e6).toFixed(1);a.href=w.file;a.removeAttribute('aria-disabled');a.setAttribute('download','');
+  $('dlDe').textContent='FolioDex für Windows herunterladen';$('dlEn').textContent='Download FolioDex for Windows';
+  $('metaDe').textContent='Version '+v.version+', '+mb.replace('.',',')+' MB';$('metaEn').textContent='Version '+v.version+', '+mb+' MB';$('dlMeta').hidden=false;
+  if(/^[0-9a-f]{64}$/.test(w.sha256||'')){$('sum').textContent=w.sha256;$('sumBox').hidden=false}
+ }).catch(function(){});
+})();
+</script>
+</body>
+</html>

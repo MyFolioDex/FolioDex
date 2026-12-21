@@ -1,0 +1,71 @@
+﻿FolioDex - Lizenz / Licence
+===========================
+
+Copyright (c) 2026 Benjamin F. Alle Rechte vorbehalten. / All rights reserved.
+Kontakt / Contact: supportfoliodex@gmail.com
+
+
+DEUTSCH
+-------
+
+1. Nutzung
+   FolioDex ist kostenlos. Du darfst es privat nutzen.
+
+2. Weitergabe
+   Du darfst das unveränderte Originalpaket kostenlos weitergeben.
+
+3. Nicht erlaubt ohne schriftliche Zustimmung des Urhebers
+   - veränderte Fassungen von FolioDex weiterzugeben oder zu veröffentlichen,
+   - FolioDex oder Teile davon zu verkaufen oder gegen Geld anzubieten,
+   - Namen, Logo, Urheberangaben, Kontaktangaben oder die Links zur Unterstützung des
+     Projekts zu ändern oder zu entfernen,
+   - diese Lizenz aus dem Paket zu entfernen.
+
+4. Versiegelung
+   Jedes Paket ist versiegelt. FolioDex prüft seine Programmdateien bei jedem Start und
+   startet nicht, wenn sie verändert wurden. Deine Sammlung im Ordner "data" bleibt
+   davon unberührt.
+
+5. Software und Inhalte anderer
+   Mitgelieferte Software anderer (Python, Tesseract.js, der QR Code Generator, die
+   Schriften) steht unter ihren eigenen Lizenzen; die Texte liegen bei der jeweiligen
+   Software im Paket. Kartennamen, Kartenbilder und Marken gehören ihren Rechteinhabern.
+   FolioDex ist ein privates, inoffizielles Fanprojekt und steht mit ihnen in keiner
+   Verbindung.
+
+6. Keine Gewähr
+   FolioDex wird so bereitgestellt, wie es ist, ohne Gewähr. Für Fehler, verlorene Daten
+   oder falsche Werte wird nicht gehaftet, soweit das Gesetz es zulässt. Mach regelmäßig
+   Backups.
+
+
+ENGLISH
+-------
+
+1. Use
+   FolioDex is free. You may use it privately.
+
+2. Passing it on
+   You may pass on the unchanged original package free of charge.
+
+3. Not allowed without the author's written permission
+   - passing on or publishing changed versions of FolioDex,
+   - selling FolioDex or parts of it, or offering it for money,
+   - changing or removing the name, the logo, the author and contact details or the links
+     for supporting the project,
+   - removing this licence from the package.
+
+4. Seal
+   Every package is sealed. FolioDex checks its program files at every start and does not
+   start when they were changed. Your collection in the folder "data" is not touched by
+   this.
+
+5. Software and content of others
+   Included software of others (Python, Tesseract.js, the QR Code Generator, the fonts)
+   comes under its own licences; the texts are with that software in the package. Card
+   names, card pictures and trademarks belong to their owners. FolioDex is a private,
+   unofficial fan project and is not affiliated with them.
+
+6. No warranty
+   FolioDex is provided as it is, without any warranty. There is no liability for errors,
+   lost data or wrong values, as far as the law allows. Make backups regularly.
