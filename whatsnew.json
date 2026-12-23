@@ -1,0 +1,63 @@
+{
+ "_about": "What changed in each version, newest first, in plain words for the people who use FolioDex. FolioDex shows the entries after an update (and in Settings > About), the download page shows the same list. Every published version needs its entry here, in English (en) and German (de).",
+ "versions": [
+  {
+   "version": "0.9.5",
+   "en": [
+    "After an update FolioDex tells you what is new. The list is also in Settings > About FolioDex.",
+    "Scanning binder pages: the texts that were still in English are now in German.",
+    "The phone page notices errors too, so you can report them."
+   ],
+   "de": [
+    "Nach einem Update sagt dir FolioDex, was neu ist. Die Liste steht auch unter Einstellungen > Über FolioDex.",
+    "Binder-Seiten scannen: Die Texte, die noch englisch waren, sind jetzt deutsch.",
+    "Auch die Handy-Seite bemerkt jetzt Fehler, damit du sie melden kannst."
+   ]
+  },
+  {
+   "version": "0.9.4",
+   "en": [
+    "Windows: after you close the window, FolioDex asks whether it should keep running in the background. Its icon next to the clock opens it again. You can change your choice in Settings > Saving."
+   ],
+   "de": [
+    "Windows: Nach dem Schließen des Fensters fragt FolioDex, ob es im Hintergrund weiterlaufen soll. Das Symbol neben der Uhr öffnet es wieder. Deine Wahl änderst du unter Einstellungen > Speichern."
+   ]
+  },
+  {
+   "version": "0.9.3",
+   "en": [
+    "A new FolioDex folder no longer takes over a collection that the browser still remembered: FolioDex asks first, and saves a backup file if you start empty."
+   ],
+   "de": [
+    "Ein neuer FolioDex-Ordner übernimmt nicht mehr ungefragt eine Sammlung, die der Browser noch kannte: FolioDex fragt vorher und speichert eine Backup-Datei, wenn du leer startest."
+   ]
+  },
+  {
+   "version": "0.9.2",
+   "en": [
+    "After unpacking a newer version, the window no longer shows parts of the old one."
+   ],
+   "de": [
+    "Nach dem Entpacken einer neueren Version zeigt das Fenster keine Teile der alten mehr."
+   ]
+  },
+  {
+   "version": "0.9.1",
+   "en": [
+    "Updates with one click: once a day FolioDex looks for a new version and can install it by itself. Your collection stays as it is."
+   ],
+   "de": [
+    "Updates mit einem Klick: FolioDex sieht einmal am Tag nach einer neuen Version und kann sie selbst installieren. Deine Sammlung bleibt, wie sie ist."
+   ]
+  },
+  {
+   "version": "0.9.0",
+   "en": [
+    "The first test version."
+   ],
+   "de": [
+    "Die erste Testversion."
+   ]
+  }
+ ]
+}

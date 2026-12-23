@@ -38,6 +38,22 @@
 
 <div class="sheet"><div class="wrap">
 
+<section class="look">
+ <h2><span lang="de">Ein Blick hinein</span><span lang="en">A look inside</span></h2>
+ <div class="tabs" role="group" aria-label="Screenshots">
+  <button type="button" data-shot="collection" aria-pressed="true"><span lang="de">Sammlung</span><span lang="en">Collection</span></button>
+  <button type="button" data-shot="set" aria-pressed="false">Sets</button>
+  <button type="button" data-shot="planner" aria-pressed="false"><span lang="de">Binder-Planer</span><span lang="en">Binder Planner</span></button>
+  <button type="button" data-shot="binder" aria-pressed="false"><span lang="de">Blättern</span><span lang="en">Flip through</span></button>
+ </div>
+ <figure class="shot">
+  <img id="shot" src="shots/collection-en.webp" width="1920" height="1200" alt="Screenshot: the collection in FolioDex">
+  <figcaption><span lang="de" id="capDe">Deine Sammlung als Karten, als Liste oder als Binderseiten, mit Suche, Filtern und Sortierung.</span><span lang="en" id="capEn">Your collection as cards, as a list or as binder pages, with search, filters and sorting.</span></figcaption>
+ </figure>
+ <p class="note" lang="de">Die Bilder zeigen eine Beispielsammlung. Statt der Kartenbilder stehen hier schlichte Platzhalter; in FolioDex siehst du die echten Karten.</p>
+ <p class="note" lang="en">The pictures show an example collection. Plain tiles stand in for the card pictures here; in FolioDex you see the real cards.</p>
+</section>
+
 <section>
  <h2><span lang="de">Was FolioDex kann</span><span lang="en">What FolioDex does</span></h2>
  <dl class="can">
@@ -93,6 +109,12 @@
  <p class="note" lang="en">Windows may ask at the first start, because the program comes from the internet and carries no bought signature. At the first start FolioDex also loads the card lists. That needs internet and takes a few minutes.</p>
 </section>
 
+<section class="news" id="news" hidden>
+ <h2><span lang="de">Was ist neu</span><span lang="en">What's new</span></h2>
+ <div id="newsNow"></div>
+ <details id="newsOld" hidden><summary><span lang="de">Frühere Versionen</span><span lang="en">Earlier versions</span></summary><div id="newsOldBox"></div></details>
+</section>
+
 <section class="two">
  <div>
   <h2><span lang="de">Das Original</span><span lang="en">The original</span></h2>
@@ -137,8 +159,18 @@
 (function(){
  'use strict';
  var D=document,$=function(i){return D.getElementById(i)};
+ // a look inside: one screenshot at a time, in the language of the page (shots/<name>-<en|de>.webp); the texts are [English, German]
+ var SHOT='collection',CAP={collection:['Your collection as cards, as a list or as binder pages, with search, filters and sorting.','Deine Sammlung als Karten, als Liste oder als Binderseiten, mit Suche, Filtern und Sortierung.'],
+  set:['For every set: what you have, what is missing, and placeholders to print for the gaps.','Für jedes Set: was du hast, was fehlt, und Platzhalter zum Drucken für die Lücken.'],
+  planner:['Plan a binder page by page on screen, before you buy sleeves or cards.','Plane einen Binder am Bildschirm Seite für Seite, bevor du Hüllen oder Karten kaufst.'],
+  binder:['Flip through your binder in a window of its own, page by page.','Blättere deinen Binder in einem eigenen Fenster durch, Seite für Seite.']},
+  ALT={collection:['the collection in FolioDex','die Sammlung in FolioDex'],set:['a set with the cards you have and the ones you are missing','ein Set mit vorhandenen und fehlenden Karten'],planner:['the binder planner with two pages of nine pockets','der Binder-Planer mit zwei Seiten zu neun Fächern'],binder:['an open binder with two pages of cards','ein aufgeschlagener Binder mit zwei Seiten Karten']};
+ function shot(n){if(!CAP[n])return;SHOT=n;var de=D.documentElement.lang==='de',i=$('shot');if(!i)return;
+  i.src='shots/'+n+'-'+(de?'de':'en')+'.webp';i.alt=(de?'Bildschirmfoto: ':'Screenshot: ')+ALT[n][de?1:0];$('capEn').textContent=CAP[n][0];$('capDe').textContent=CAP[n][1];
+  [].forEach.call(D.querySelectorAll('[data-shot]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-shot')===n))})}
+ [].forEach.call(D.querySelectorAll('[data-shot]'),function(b){b.onclick=function(){shot(b.getAttribute('data-shot'))}});
  function lang(l){D.documentElement.lang=l;[].forEach.call(D.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});
-  D.title=l==='de'?'FolioDex: deine Kartensammlung, Seite für Seite':'FolioDex: your card collection, page by page'}
+  D.title=l==='de'?'FolioDex: deine Kartensammlung, Seite für Seite':'FolioDex: your card collection, page by page';shot(SHOT)}
  [].forEach.call(D.querySelectorAll('.lang button'),function(b){b.onclick=function(){var l=b.getAttribute('data-lang');lang(l);try{localStorage.setItem('fdx.lang',l)}catch(e){}}});
  lang(D.documentElement.lang==='de'?'de':'en');
  // the download: tools/build_release.py --website writes version.json next to this page
@@ -148,7 +180,15 @@
   $('dlDe').textContent='FolioDex für Windows herunterladen';$('dlEn').textContent='Download FolioDex for Windows';
   $('metaDe').textContent='Version '+v.version+', '+mb.replace('.',',')+' MB';$('metaEn').textContent='Version '+v.version+', '+mb+' MB';$('dlMeta').hidden=false;
   if(/^[0-9a-f]{64}$/.test(w.sha256||'')){$('sum').textContent=w.sha256;$('sumBox').hidden=false}
+  news(v.version);
  }).catch(function(){});
+ // what is new: whatsnew.json is the list FolioDex itself shows after an update (tools/build_release.py copies it here)
+ function cmp(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var x=(+a[i]||0)-(+b[i]||0);if(x)return x}return 0}
+ function entry(v){var d=D.createElement('div'),h=D.createElement('h3');d.className='rel';h.textContent='FolioDex '+v.version;d.appendChild(h);
+  ['de','en'].forEach(function(l){var u=D.createElement('ul');u.lang=l;(Array.isArray(v[l])&&v[l].length?v[l]:v.en).forEach(function(t){var li=D.createElement('li');li.textContent=String(t);u.appendChild(li)});d.appendChild(u)});return d}
+ function news(ver){fetch('whatsnew.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(n){
+  var l=(n&&Array.isArray(n.versions)?n.versions:[]).filter(function(v){return v&&/^\d+\.\d+\.\d+$/.test(v.version||'')&&Array.isArray(v.en)&&v.en.length&&cmp(v.version,ver)<=0}).sort(function(a,b){return cmp(b.version,a.version)});
+  if(!l.length)return;$('newsNow').appendChild(entry(l[0]));l.slice(1).forEach(function(v){$('newsOldBox').appendChild(entry(v))});$('newsOld').hidden=l.length<2;$('news').hidden=false}).catch(function(){})}
 })();
 </script>
 </body>
