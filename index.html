@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FolioDex: your card collection, page by page</title>
-<meta name="description" content="FolioDex is a free program for Pokémon trading cards: collection and wishlist, binder planner, photo scanner, grading tool and image combiner. Everything stays on your computer.">
+<title>FolioDex: every card in its place</title>
+<meta name="description" content="FolioDex is a free program for Pokémon trading cards: collection, wishlist and binder planner, with a photo scanner and a grading tool. No account. Everything stays on your PC.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="site.css">
@@ -12,180 +12,130 @@
 </head>
 <body>
 <header class="wrap top">
- <a class="brand" href="./" aria-label="FolioDex"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect x="16" y="16" width="224" height="224" rx="52" fill="#221d16"/><rect x="64" y="54" width="50" height="148" rx="12" fill="#fbf5e6"/><rect x="124" y="54" width="74" height="50" rx="12" fill="#f4a938"/><rect x="124" y="114" width="54" height="42" rx="12" fill="#58c9a0"/></svg><svg class="word" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="73 -700 3838 714"><path fill="currentColor" d="M73 0V-700H505V-602H181V-400H479V-302H181V0ZM819 14Q745 14 687.5 -16.5Q630 -47 597 -104Q564 -161 564 -239V-254Q564 -332 597 -388.5Q630 -445 687.5 -476Q745 -507 819 -507Q893 -507 951 -476Q1009 -445 1042 -388.5Q1075 -332 1075 -254V-239Q1075 -161 1042 -104Q1009 -47 951 -16.5Q893 14 819 14ZM819 -78Q887 -78 929.5 -121.5Q972 -165 972 -242V-251Q972 -328 930 -371.5Q888 -415 819 -415Q752 -415 709.5 -371.5Q667 -328 667 -251V-242Q667 -165 709.5 -121.5Q752 -78 819 -78ZM1183 0V-700H1286V0ZM1419 0V-493H1522V0ZM1471 -560Q1441 -560 1420.5 -579.5Q1400 -599 1400 -630Q1400 -661 1420.5 -680.5Q1441 -700 1471 -700Q1502 -700 1522 -680.5Q1542 -661 1542 -630Q1542 -599 1522 -579.5Q1502 -560 1471 -560ZM1886 14Q1812 14 1754.5 -16.5Q1697 -47 1664 -104Q1631 -161 1631 -239V-254Q1631 -332 1664 -388.5Q1697 -445 1754.5 -476Q1812 -507 1886 -507Q1960 -507 2018 -476Q2076 -445 2109 -388.5Q2142 -332 2142 -254V-239Q2142 -161 2109 -104Q2076 -47 2018 -16.5Q1960 14 1886 14ZM1886 -78Q1954 -78 1996.5 -121.5Q2039 -165 2039 -242V-251Q2039 -328 1997 -371.5Q1955 -415 1886 -415Q1819 -415 1776.5 -371.5Q1734 -328 1734 -251V-242Q1734 -165 1776.5 -121.5Q1819 -78 1886 -78Z"/><path fill="currentColor" d="M2220 0V-116H2312V-584H2220V-700H2508Q2649 -700 2722.5 -628.5Q2796 -557 2796 -416V-284Q2796 -143 2722.5 -71.5Q2649 0 2508 0ZM2444 -120H2510Q2590 -120 2627 -162Q2664 -204 2664 -280V-420Q2664 -497 2627 -538.5Q2590 -580 2510 -580H2444ZM3116 14Q3042 14 2985.5 -17.5Q2929 -49 2897.5 -106.5Q2866 -164 2866 -242V-254Q2866 -332 2897 -389.5Q2928 -447 2984 -478.5Q3040 -510 3114 -510Q3187 -510 3241 -477.5Q3295 -445 3325 -387.5Q3355 -330 3355 -254V-211H2994Q2996 -160 3032 -128Q3068 -96 3120 -96Q3173 -96 3198 -119Q3223 -142 3236 -170L3339 -116Q3325 -90 3298.5 -59.5Q3272 -29 3228 -7.5Q3184 14 3116 14ZM2995 -305H3227Q3223 -348 3192.5 -374Q3162 -400 3113 -400Q3062 -400 3032 -374Q3002 -348 2995 -305ZM3371 0 3551 -250 3373 -496H3519L3632 -331H3650L3763 -496H3909L3731 -250L3911 0H3763L3650 -167H3632L3519 0Z"/></svg></a>
- <div class="lang" role="group" aria-label="Language">
-  <button type="button" data-lang="en" aria-pressed="true">English</button>
-  <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+ <a class="brand" href="./" aria-label="FolioDex"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect x="16" y="16" width="224" height="224" rx="52" fill="#0f1728"/><rect x="64" y="54" width="50" height="148" rx="12" fill="#f3f5f8"/><rect x="124" y="54" width="74" height="50" rx="12" fill="#b79cff"/><rect x="124" y="114" width="54" height="42" rx="12" fill="#7ae0ff"/></svg>FolioDex</a>
+ <div class="nav">
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" data-lang="en" aria-pressed="true">English</button>
+   <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+  </div>
+  <a class="btn small" href="#start">Download</a>
  </div>
 </header>
 
-<main>
-<div class="wrap hero">
- <div>
-  <h1><span lang="de">Deine Sammlung, Seite für Seite.</span><span lang="en">Your collection, page by page.</span></h1>
-  <p class="lead" lang="de">FolioDex ist ein kostenloses Programm für Pokémon-Sammelkarten. Du hältst fest, welche Karten du hast und welche dir fehlen, blätterst durch deine Ordner wie durch einen echten Binder und planst neue Seiten, bevor du kaufst. Deine Daten bleiben auf deinem Computer.</p>
-  <p class="lead" lang="en">FolioDex is a free program for Pokémon trading cards. You note which cards you have and which you are missing, flip through your binders as you would through real ones, and plan new pages before you buy. Your data stays on your computer.</p>
-  <div class="get">
-   <a class="btn" id="dl" aria-disabled="true"><span lang="de" id="dlDe">Download folgt in Kürze</span><span lang="en" id="dlEn">Download coming soon</span></a>
-   <p class="meta" id="dlMeta" hidden><span lang="de" id="metaDe"></span><span lang="en" id="metaEn"></span></p>
-  </div>
-  <p class="fine" lang="de">Für Windows 10 und 11, auf Deutsch und Englisch. Installieren musst du nichts. Eine Fassung für den Mac ist in Vorbereitung.</p>
-  <p class="fine" lang="en">For Windows 10 and 11, in English and German. There is nothing to install. A version for the Mac is being prepared.</p>
-  <noscript><p class="fine">The download button and the German version need JavaScript. Without it, write to supportfoliodex@gmail.com.</p></noscript>
+<main class="wrap">
+<section class="hero">
+ <h1><span lang="en">Every card<br>in its place.</span><span lang="de">Jede Karte<br>an ihrem Platz.</span></h1>
+ <p class="lead" lang="en">FolioDex keeps your Pokémon collection in order: what you have, what is missing and what your next binder looks like. Free, no account, on your PC.</p>
+ <p class="lead" lang="de">FolioDex ordnet deine Pokémon-Sammlung: was du hast, was fehlt und wie dein nächster Binder aussieht. Kostenlos, ohne Konto, auf deinem PC.</p>
+ <div class="get">
+  <a class="btn dl" aria-disabled="true"><span lang="en" class="dlEn">Download coming soon</span><span lang="de" class="dlDe">Download folgt in Kürze</span></a>
+  <p class="meta"><span class="ver" hidden><span lang="en" class="metaEn"></span><span lang="de" class="metaDe"></span> </span><span lang="en">Windows 10 and 11, English and German.</span><span lang="de">Windows 10 und 11, Deutsch und Englisch.</span></p>
  </div>
- <div class="binder" aria-hidden="true"><div class="pockets"><span class="pk"></span><span class="pk m"></span><span class="pk x"></span><span class="pk m"></span><span class="pk d"></span><span class="pk"></span><span class="pk x"></span><span class="pk m"></span><span class="pk"></span></div></div>
-</div>
+ <noscript><p class="fine">The download button and the German version need JavaScript. Without it, write to supportfoliodex@gmail.com.</p></noscript>
+</section>
 
-<div class="sheet"><div class="wrap">
-
-<section class="look">
- <h2><span lang="de">Ein Blick hinein</span><span lang="en">A look inside</span></h2>
- <div class="tabs" role="group" aria-label="Screenshots">
-  <button type="button" data-shot="collection" aria-pressed="true"><span lang="de">Sammlung</span><span lang="en">Collection</span></button>
-  <button type="button" data-shot="set" aria-pressed="false">Sets</button>
-  <button type="button" data-shot="planner" aria-pressed="false"><span lang="de">Binder-Planer</span><span lang="en">Binder Planner</span></button>
-  <button type="button" data-shot="binder" aria-pressed="false"><span lang="de">Blättern</span><span lang="en">Flip through</span></button>
+<section class="sec">
+ <h2><span lang="en">What FolioDex does</span><span lang="de">Was FolioDex kann</span></h2>
+ <p class="hint"><span lang="en">Point at a tile, or tap it, and its description drops down.</span><span lang="de">Zeig oder tippe auf eine Kachel, dann klappt die Beschreibung auf.</span></p>
+ <div class="tiles">
+  <div class="ft"><h3><button type="button" class="hd"><span><span lang="en">Collection</span><span lang="de">Sammlung</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">Every card with language, condition and count.</span><span lang="de">Jede Karte mit Sprache, Zustand und Anzahl.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span><span lang="en">Wishlist</span><span lang="de">Wunschliste</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">What you are missing. With priority and price alert.</span><span lang="de">Was dir fehlt. Mit Priorität und Preisalarm.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span>Sets</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">For each set: what you have and what is missing.</span><span lang="de">Pro Set: was du hast und was fehlt.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span><span lang="en">Binder Planner</span><span lang="de">Binder-Planer</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">Plan pages before you buy. With Binder Art: lay your own pictures across several pockets and print them to fit.</span><span lang="de">Seiten planen, bevor du kaufst. Mit Binder Art: eigene Bilder über mehrere Fächer legen und passend drucken.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span><span lang="en">Flip through</span><span lang="de">Blättern</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">Your binder to flip through, 3 × 3 or 4 × 4.</span><span lang="de">Dein Binder zum Durchblättern, 3 × 3 oder 4 × 4.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span><span lang="en">Catalogue</span><span lang="de">Katalog</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">Cards and sets in many languages, Japanese too.</span><span lang="de">Karten und Sets in vielen Sprachen, auch Japanisch.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span><span lang="en">Values</span><span lang="de">Werte</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">Prices and history. Can be switched off.</span><span lang="de">Preise und Verlauf. Abschaltbar.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span>Sealed</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">Booster boxes, ETBs and tins.</span><span lang="de">Displays, ETBs und Tins.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span><span lang="en">Friends</span><span lang="de">Freunde</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">Swap collections as a file. No server.</span><span lang="de">Sammlungen als Datei tauschen. Ohne Server.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span>News</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><p class="in"><span lang="en">New sets, promos and Pokémon Center boxes.</span><span lang="de">Neue Sets, Promos und Pokémon-Center-Boxen.</span></p></div>
  </div>
- <figure class="shot">
-  <img id="shot" src="shots/collection-en.webp" width="1920" height="1200" alt="Screenshot: the collection in FolioDex">
-  <figcaption><span lang="de" id="capDe">Deine Sammlung als Karten, als Liste oder als Binderseiten, mit Suche, Filtern und Sortierung.</span><span lang="en" id="capEn">Your collection as cards, as a list or as binder pages, with search, filters and sorting.</span></figcaption>
- </figure>
- <p class="note" lang="de">Die Bilder zeigen eine Beispielsammlung. Statt der Kartenbilder stehen hier schlichte Platzhalter; in FolioDex siehst du die echten Karten.</p>
- <p class="note" lang="en">The pictures show an example collection. Plain tiles stand in for the card pictures here; in FolioDex you see the real cards.</p>
 </section>
 
-<section>
- <h2><span lang="de">Was FolioDex kann</span><span lang="en">What FolioDex does</span></h2>
- <dl class="can">
-  <div><dt><span lang="de">Meine Sammlung und Wunschliste</span><span lang="en">My collection and wishlist</span></dt>
-   <dd><span lang="de">Jede Karte einmal eintragen, mit Sprache, Zustand und Anzahl. Die Wunschliste zeigt, was dir fehlt, damit du nichts doppelt kaufst. Proxys lassen sich als solche markieren.</span><span lang="en">Enter each card once, with language, condition and count. The wishlist shows what you are missing, so you don't buy doubles. Proxies can be marked as such.</span></dd></div>
-  <div><dt><span lang="de">Kartenkatalog mit Suche</span><span lang="en">Card catalogue with search</span></dt>
-   <dd><span lang="de">Karten und Sets in mehreren Sprachen finden, auch japanische. Der Katalog liegt auf deinem PC und wird im Hintergrund aktuell gehalten.</span><span lang="en">Find cards and sets in several languages, Japanese ones too. The catalogue is kept on your PC and brought up to date in the background.</span></dd></div>
-  <div><dt><span lang="de">Sets im Blick</span><span lang="en">Your sets at a glance</span></dt>
-   <dd><span lang="de">Für jedes Set, das du sammelst: wie weit du bist, was fehlt und was es noch kostet.</span><span lang="en">For every set you collect: how far you are, what is missing and what it still costs.</span></dd></div>
-  <div><dt><span lang="de">Sealed-Produkte</span><span lang="en">Sealed products</span></dt>
-   <dd><span lang="de">Booster-Displays, Elite Trainer Boxen, Tins und Pokémon-Center-Boxen führst du neben den Einzelkarten.</span><span lang="en">Keep booster boxes, Elite Trainer Boxes, tins and Pokémon Center boxes next to your single cards.</span></dd></div>
-  <div><dt><span lang="de">Blättern wie im Binder</span><span lang="en">Flip through it like a binder</span></dt>
-   <dd><span lang="de">Große Kartenbilder auf Seiten mit 3 × 3 oder 4 × 4 Fächern, in einem eigenen Fenster zum Durchblättern.</span><span lang="en">Large card pictures on pages with 3 × 3 or 4 × 4 pockets, in a window of their own to flip through.</span></dd></div>
-  <div><dt><span lang="de">Binder-Planer</span><span lang="en">Binder Planner</span></dt>
-   <dd><span lang="de">Stell neue Binder am Bildschirm zusammen, zieh Karten an ihren Platz und sieh sofort, welche Fächer noch leer sind. Auch mit eigenen Kunst-Einlagen zwischen den Karten.</span><span lang="en">Put new binders together on screen, drag cards into place and see at once which pockets are still empty. With your own art inserts between the cards, if you like.</span></dd></div>
-  <div><dt><span lang="de">Werte, wenn du sie willst</span><span lang="en">Values, if you want them</span></dt>
-   <dd><span lang="de">Einblicke, Preisbewegungen und Preisverlauf zeigen, was deine Sammlung wert ist und wie sie sich entwickelt. In den Einstellungen schaltest du die Werte ein oder aus.</span><span lang="en">Insights, price movers and price history show what your collection is worth and how it develops. You switch the values on or off in the settings.</span></dd></div>
-  <div><dt><span lang="de">Freunde und Profile</span><span lang="en">Friends and profiles</span></dt>
-   <dd><span lang="de">Tauscht eure Sammlungen als Datei aus und seht, wer was hat. Im selben Haushalt bekommt jeder sein eigenes Profil. Ohne Konto und ohne Server dazwischen.</span><span lang="en">Swap your collections as a file and see who has what. In one household everybody gets a profile of their own. No account and no server in between.</span></dd></div>
-  <div><dt><span lang="de">News zu neuen Kartenprodukten</span><span lang="en">News about new card products</span></dt>
-   <dd><span lang="de">Neue Sets, Promos und Pokémon-Center-Boxen aus mehreren Quellen. Preisrekorde, Turniere und Merch bleiben draußen.</span><span lang="en">New sets, promos and Pokémon Center boxes from several sources. Record prices, tournaments and merch stay out.</span></dd></div>
-  <div><dt><span lang="de">Alles bleibt bei dir</span><span lang="en">Everything stays with you</span></dt>
-   <dd><span lang="de">Kein Benutzerkonto, keine Werbung, keine Nutzungsdaten. Sammlung, Fotos und die täglichen Backups liegen im FolioDex-Ordner auf deinem PC.</span><span lang="en">No user account, no adverts, no usage data. Your collection, photos and the daily backups lie in the FolioDex folder on your PC.</span></dd></div>
- </dl>
+<section class="night">
+ <h2><span lang="en">Five tools for everyday collecting</span><span lang="de">Fünf Werkzeuge für den Sammleralltag</span></h2>
+ <div class="tiles">
+  <div class="ft"><h3><button type="button" class="hd"><span class="row"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><span><span lang="en">Photo scanner</span><span lang="de">Foto-Scanner</span></span></button></h3><p class="in"><span lang="en">Photograph a binder page, the cards are recognised.</span><span lang="de">Binderseite fotografieren, Karten werden erkannt.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span class="row"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><span><span lang="en">Grading Tool</span><span lang="de">Grading-Tool</span></span></button></h3><p class="in"><span lang="en">Measure the centering, see scratches and edges.</span><span lang="de">Zentrierung messen, Kratzer und Kanten sehen.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span class="row"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9v14H4zM13 8h7v11h-7"/></svg><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><span><span lang="en">Image combiner</span><span lang="de">Bild-Kombinierer</span></span></button></h3><p class="in"><span lang="en">Front and back in one picture.</span><span lang="de">Vorder- und Rückseite in einem Bild.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span class="row"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v18H8zM11 18h2"/></svg><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><span><span lang="en">Phone as camera</span><span lang="de">Handy als Kamera</span></span></button></h3><p class="in"><span lang="en">Photos over Wi-Fi, straight into FolioDex.</span><span lang="de">Fotos per WLAN direkt in FolioDex.</span></p></div>
+  <div class="ft"><h3><button type="button" class="hd"><span class="row"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M5 9h14v8H5zM8 14h8v6H8z"/></svg><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><span><span lang="en">Print sheets</span><span lang="de">Druckvorlagen</span></span></button></h3><p class="in"><span lang="en">Placeholders and artwork with crop marks.</span><span lang="de">Platzhalter und Artworks mit Schnittmarken.</span></p></div>
+ </div>
 </section>
 
-<section class="tools">
- <h2><span lang="de">Die Werkzeuge</span><span lang="en">The tools</span></h2>
- <dl class="can">
-  <div><dt><span lang="de">Foto-Scanner</span><span lang="en">Photo scanner</span></dt>
-   <dd><span lang="de">Fotografiere eine Binderseite. FolioDex liest die Karten aus und schlägt sie zum Eintragen vor. Das klappt mit Karten in lateinischer Schrift.</span><span lang="en">Take a photo of a binder page. FolioDex reads the cards and suggests them for your list. This works for cards in Latin script.</span></dd></div>
-  <div><dt><span lang="de">Grading-Tool</span><span lang="en">Grading Tool</span></dt>
-   <dd><span lang="de">Lade ein Kartenfoto oder füge es direkt aus einem Angebot ein. Das Tool schätzt den Zustand, misst die Zentrierung und macht Kratzer, Knicke und weiße Kanten sichtbar, auf Wunsch im Vergleich mit einem sauberen Scan derselben Karte.</span><span lang="en">Load a card photo or paste it straight from a listing. The tool estimates the condition, measures the centering and brings out scratches, creases and whitening, compared with a clean scan of the same card if you like.</span></dd></div>
-  <div><dt><span lang="de">Bild-Kombinierer</span><span lang="en">Image combiner</span></dt>
-   <dd><span lang="de">Vorder- und Rückseite zuschneiden und zu einem Bild zusammenfügen, fertig für dein Verkaufsangebot. Die Bilder liegen nach Datum sortiert in einem Ordner.</span><span lang="en">Crop front and back and join them into one picture, ready for your listing. The pictures are kept in a folder, sorted by date.</span></dd></div>
-  <div><dt><span lang="de">Handy als Kamera</span><span lang="en">Your phone as the camera</span></dt>
-   <dd><span lang="de">Im WLAN zu Hause schickt dein Handy Kartenfotos direkt an FolioDex, ohne Kabel und ohne Cloud.</span><span lang="en">On your Wi-Fi at home your phone sends card photos straight to FolioDex, without a cable and without a cloud.</span></dd></div>
-  <div><dt><span lang="de">Druckvorlagen</span><span lang="en">Print sheets</span></dt>
-   <dd><span lang="de">Kunst-Einlagen für deine Binderseiten als Druckdatei mit Beschnitt und Schnittmarken, mehrere pro Bogen auf A4, A3 oder SRA3. Dazu Platzhalter für Karten, die noch fehlen.</span><span lang="en">Art inserts for your binder pages as a print file with bleed and crop marks, several per sheet on A4, A3 or SRA3. And placeholders for cards that are still missing.</span></dd></div>
-  <div><dt><span lang="de">Export und Import</span><span lang="en">Export and import</span></dt>
-   <dd><span lang="de">Sammlung als CSV-Tabelle oder Backup-Datei sichern und wieder einlesen.</span><span lang="en">Save your collection as a CSV table or a backup file, and read it in again.</span></dd></div>
- </dl>
-</section>
-
-<section>
- <h2><span lang="de">So startest du</span><span lang="en">How to start</span></h2>
+<section class="sec" id="start">
+ <h2><span lang="en">Ready in three steps</span><span lang="de">In drei Schritten startklar</span></h2>
  <ol class="steps">
-  <li><b><span lang="de">ZIP-Datei entpacken</span><span lang="en">Unpack the ZIP file</span></b><span class="t"><span lang="de">Die heruntergeladene Datei komplett entpacken, zum Beispiel auf den Desktop.</span><span lang="en">Unpack the whole downloaded file, for example onto the desktop.</span></span></li>
-  <li><b><span lang="de">„Start FolioDex.bat“ doppelklicken</span><span lang="en">Double-click “Start FolioDex.bat”</span></b><span class="t"><span lang="de">FolioDex öffnet sich in einem eigenen Fenster.</span><span lang="en">FolioDex opens in a window of its own.</span></span></li>
-  <li><b><span lang="de">Sammlernamen eingeben</span><span lang="en">Enter your collector name</span></b><span class="t"><span lang="de">Auf Wunsch legt FolioDex dabei ein Symbol auf den Desktop und ins Startmenü.</span><span lang="en">If you like, FolioDex puts an icon on the desktop and in the Start menu at the same time.</span></span></li>
+  <li><span class="n">1</span><b><span lang="en">Unpack the ZIP</span><span lang="de">ZIP entpacken</span></b><span class="t"><span lang="en">For example onto the desktop.</span><span lang="de">Zum Beispiel auf den Desktop.</span></span></li>
+  <li><span class="n">2</span><b><span lang="en">Open “Start FolioDex.bat”</span><span lang="de">„Start FolioDex.bat“ öffnen</span></b><span class="t"><span lang="en">FolioDex starts in a window of its own.</span><span lang="de">FolioDex startet in einem eigenen Fenster.</span></span></li>
+  <li><span class="n">3</span><b><span lang="en">Enter your collector name</span><span lang="de">Sammlernamen eingeben</span></b><span class="t"><span lang="en">Done. With an icon on the desktop, if you like.</span><span lang="de">Fertig. Auf Wunsch mit Symbol auf dem Desktop.</span></span></li>
  </ol>
- <p class="note" lang="de">Windows kann beim ersten Start nachfragen, weil das Programm aus dem Internet kommt und keine gekaufte Signatur trägt. Beim ersten Start lädt FolioDex außerdem die Kartenlisten. Das braucht Internet und dauert ein paar Minuten.</p>
- <p class="note" lang="en">Windows may ask at the first start, because the program comes from the internet and carries no bought signature. At the first start FolioDex also loads the card lists. That needs internet and takes a few minutes.</p>
+ <div class="after">
+  <a class="btn dl" aria-disabled="true"><span lang="en" class="dlEn">Download coming soon</span><span lang="de" class="dlDe">Download folgt in Kürze</span></a>
+  <p class="note"><span lang="en">Windows asks at the first start, because FolioDex carries no bought signature. The card lists load once and take a few minutes.</span><span lang="de">Windows fragt beim ersten Start nach, weil FolioDex keine gekaufte Signatur trägt. Die Kartenlisten laden einmalig ein paar Minuten.</span></p>
+ </div>
 </section>
 
-<section class="news" id="news" hidden>
- <h2><span lang="de">Was ist neu</span><span lang="en">What's new</span></h2>
- <div id="newsNow"></div>
- <details id="newsOld" hidden><summary><span lang="de">Frühere Versionen</span><span lang="en">Earlier versions</span></summary><div id="newsOldBox"></div></details>
-</section>
-
-<section class="two">
+<section class="sec two">
  <div>
-  <h2><span lang="de">Das Original</span><span lang="en">The original</span></h2>
-  <p lang="de">FolioDex gibt es nur auf dieser Seite. Jedes Paket ist versiegelt: Wurden Programmdateien verändert, startet es nicht.</p>
-  <p lang="en">FolioDex is available only on this page. Every package is sealed: when program files were changed, it does not start.</p>
+  <h2><span lang="en">Only here, and sealed</span><span lang="de">Nur hier, und versiegelt</span></h2>
+  <p><span lang="en">FolioDex is available only on this page. Every package is sealed: if files were changed, it does not start.</span><span lang="de">FolioDex gibt es nur auf dieser Seite. Jedes Paket ist versiegelt: Wurden Dateien verändert, startet es nicht.</span></p>
   <div id="sumBox" hidden>
-   <p lang="de">Wenn du sichergehen willst, vergleiche die Prüfsumme (SHA-256) der heruntergeladenen Datei:</p>
-   <p lang="en">To be sure, compare the checksum (SHA-256) of the downloaded file:</p>
+   <p class="label"><span lang="en">Checksum (SHA-256)</span><span lang="de">Prüfsumme (SHA-256)</span></p>
    <p class="sum" id="sum"></p>
-   <p class="note" lang="de" style="margin-top:0">Windows zeigt sie in der PowerShell mit <code>Get-FileHash</code> und dem Dateinamen an.</p>
-   <p class="note" lang="en" style="margin-top:0">Windows shows it in PowerShell with <code>Get-FileHash</code> and the file name.</p>
   </div>
  </div>
  <div>
-  <h2><span lang="de">Das Projekt unterstützen</span><span lang="en">Support the project</span></h2>
-  <p lang="de">Ich bin Benjamin und sammle selbst. FolioDex ist als Werkzeug für meine eigenen Karten entstanden, weil ich eine kostenlose Alternative zu den bezahlten Diensten wollte. Es bleibt kostenlos. Wenn es dir gefällt, kannst du das Projekt freiwillig unterstützen.</p>
-  <p lang="en">I am Benjamin, a collector myself. FolioDex started as a tool for my own cards, because I wanted a free alternative to the paid services. It stays free. If you like it, you can support the project voluntarily.</p>
+  <h2><span lang="en">By a collector, for collectors</span><span lang="de">Von einem Sammler für Sammler</span></h2>
+  <p><span lang="en">I am Benjamin, and I built FolioDex for my own cards. It stays free. If you like it, you can support the project.</span><span lang="de">Ich bin Benjamin und habe FolioDex für meine eigenen Karten gebaut. Es bleibt kostenlos. Wenn es dir gefällt, kannst du das Projekt unterstützen.</span></p>
   <div class="row">
-   <a class="btn quiet" href="https://paypal.me/FolioDex" rel="noopener"><span lang="de">Mit PayPal unterstützen</span><span lang="en">Support with PayPal</span></a>
+   <a class="btn quiet" href="https://paypal.me/FolioDex" rel="noopener"><span lang="en">Support with PayPal</span><span lang="de">Mit PayPal unterstützen</span></a>
    <a class="btn quiet" href="https://ko-fi.com/foliodex" rel="noopener">Ko-fi</a>
   </div>
-  <p class="note" lang="de">Eine Frage oder einen Fehler gefunden? Schreib an <a href="mailto:supportfoliodex@gmail.com">supportfoliodex@gmail.com</a>.</p>
-  <p class="note" lang="en">A question, or found a mistake? Write to <a href="mailto:supportfoliodex@gmail.com">supportfoliodex@gmail.com</a>.</p>
+  <p class="note"><span lang="en">A question, or found a mistake?</span><span lang="de">Fragen oder einen Fehler gefunden?</span> <a href="mailto:supportfoliodex@gmail.com">supportfoliodex@gmail.com</a></p>
  </div>
 </section>
 
-</div></div>
+<section class="sec news" id="news" hidden>
+ <h2><span lang="en">What's new</span><span lang="de">Was ist neu</span></h2>
+ <div id="newsNow"></div>
+ <details id="newsOld" hidden><summary><span lang="en">Earlier versions</span><span lang="de">Frühere Versionen</span></summary><div id="newsOldBox"></div></details>
+</section>
 </main>
 
-<footer class="foot"><div class="wrap">
+<footer class="wrap"><div class="foot">
  <nav aria-label="Legal">
-  <a href="LICENSE.txt"><span lang="de">Lizenz</span><span lang="en">Licence</span></a>
-  <a href="impressum.html"><span lang="de">Impressum und Datenschutz</span><span lang="en">Imprint and privacy</span></a>
-  <a href="mailto:supportfoliodex@gmail.com"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+  <a href="LICENSE.txt"><span lang="en">Licence</span><span lang="de">Lizenz</span></a>
+  <a href="impressum.html"><span lang="en">Imprint and privacy</span><span lang="de">Impressum und Datenschutz</span></a>
+  <a href="mailto:supportfoliodex@gmail.com"><span lang="en">Contact</span><span lang="de">Kontakt</span></a>
  </nav>
- <p lang="de">FolioDex ist ein privates, inoffizielles Fanprojekt. Es steht in keiner Verbindung zu Nintendo, The Pokémon Company, Creatures Inc. oder GAME FREAK inc. und wird von ihnen weder unterstützt noch geprüft. Pokémon, die Kartennamen und die Kartenbilder sind Marken und urheberrechtlich geschützte Werke ihrer Inhaber.</p>
  <p lang="en">FolioDex is a private, unofficial fan project. It is not affiliated with, endorsed or checked by Nintendo, The Pokémon Company, Creatures Inc. or GAME FREAK inc. Pokémon, the card names and the card pictures are trademarks and copyrighted works of their owners.</p>
+ <p lang="de">FolioDex ist ein privates, inoffizielles Fanprojekt. Es steht in keiner Verbindung zu Nintendo, The Pokémon Company, Creatures Inc. oder GAME FREAK inc. und wird von ihnen weder unterstützt noch geprüft. Pokémon, die Kartennamen und die Kartenbilder sind Marken und urheberrechtlich geschützte Werke ihrer Inhaber.</p>
  <p>© 2026 Benjamin F.</p>
 </div></footer>
 
 <script>
 (function(){
  'use strict';
- var D=document,$=function(i){return D.getElementById(i)};
- // a look inside: one screenshot at a time, in the language of the page (shots/<name>-<en|de>.webp); the texts are [English, German]
- var SHOT='collection',CAP={collection:['Your collection as cards, as a list or as binder pages, with search, filters and sorting.','Deine Sammlung als Karten, als Liste oder als Binderseiten, mit Suche, Filtern und Sortierung.'],
-  set:['For every set: what you have, what is missing, and placeholders to print for the gaps.','Für jedes Set: was du hast, was fehlt, und Platzhalter zum Drucken für die Lücken.'],
-  planner:['Plan a binder page by page on screen, before you buy sleeves or cards.','Plane einen Binder am Bildschirm Seite für Seite, bevor du Hüllen oder Karten kaufst.'],
-  binder:['Flip through your binder in a window of its own, page by page.','Blättere deinen Binder in einem eigenen Fenster durch, Seite für Seite.']},
-  ALT={collection:['the collection in FolioDex','die Sammlung in FolioDex'],set:['a set with the cards you have and the ones you are missing','ein Set mit vorhandenen und fehlenden Karten'],planner:['the binder planner with two pages of nine pockets','der Binder-Planer mit zwei Seiten zu neun Fächern'],binder:['an open binder with two pages of cards','ein aufgeschlagener Binder mit zwei Seiten Karten']};
- function shot(n){if(!CAP[n])return;SHOT=n;var de=D.documentElement.lang==='de',i=$('shot');if(!i)return;
-  i.src='shots/'+n+'-'+(de?'de':'en')+'.webp';i.alt=(de?'Bildschirmfoto: ':'Screenshot: ')+ALT[n][de?1:0];$('capEn').textContent=CAP[n][0];$('capDe').textContent=CAP[n][1];
-  [].forEach.call(D.querySelectorAll('[data-shot]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-shot')===n))})}
- [].forEach.call(D.querySelectorAll('[data-shot]'),function(b){b.onclick=function(){shot(b.getAttribute('data-shot'))}});
- function lang(l){D.documentElement.lang=l;[].forEach.call(D.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});
-  D.title=l==='de'?'FolioDex: deine Kartensammlung, Seite für Seite':'FolioDex: your card collection, page by page';shot(SHOT)}
- [].forEach.call(D.querySelectorAll('.lang button'),function(b){b.onclick=function(){var l=b.getAttribute('data-lang');lang(l);try{localStorage.setItem('fdx.lang',l)}catch(e){}}});
+ var D=document,$=function(i){return D.getElementById(i)},all=function(s,f){[].forEach.call(D.querySelectorAll(s),f)};
+ // English is the base language; the switch shows German and the browser remembers the choice
+ function lang(l){D.documentElement.lang=l;all('.lang button',function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});
+  D.title=l==='de'?'FolioDex: jede Karte an ihrem Platz':'FolioDex: every card in its place'}
+ all('.lang button',function(b){b.onclick=function(){var l=b.getAttribute('data-lang');lang(l);try{localStorage.setItem('fdx.lang',l)}catch(e){}}});
  lang(D.documentElement.lang==='de'?'de':'en');
- // the download: tools/build_release.py --website writes version.json next to this page
+ // the download: tools/build_release.py writes version.json next to this page when a version is published
  fetch('version.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){
   var w=v&&v.windows;if(!w||!/^(download\/|https:\/\/github\.com\/[\w.\-]+\/[\w.\-]+\/releases\/download\/[\w.\-]+\/)[\w.\-]+\.zip$/.test(w.file||'')||!/^\d+\.\d+\.\d+$/.test(v.version||''))return;
-  var a=$('dl'),mb=(w.size/1e6).toFixed(1);a.href=w.file;a.removeAttribute('aria-disabled');a.setAttribute('download','');
-  $('dlDe').textContent='FolioDex für Windows herunterladen';$('dlEn').textContent='Download FolioDex for Windows';
-  $('metaDe').textContent='Version '+v.version+', '+mb.replace('.',',')+' MB';$('metaEn').textContent='Version '+v.version+', '+mb+' MB';$('dlMeta').hidden=false;
+  var mb=(w.size/1e6).toFixed(1);
+  all('.dl',function(a){a.href=w.file;a.removeAttribute('aria-disabled');a.setAttribute('download','')});
+  all('.dlEn',function(e){e.textContent='Download for Windows'});all('.dlDe',function(e){e.textContent='Für Windows herunterladen'});
+  all('.metaEn',function(e){e.textContent='Version '+v.version+', '+mb+' MB.'});all('.metaDe',function(e){e.textContent='Version '+v.version+', '+mb.replace('.',',')+' MB.'});all('.ver',function(e){e.hidden=false});
   if(/^[0-9a-f]{64}$/.test(w.sha256||'')){$('sum').textContent=w.sha256;$('sumBox').hidden=false}
   news(v.version);
  }).catch(function(){});
  // what is new: whatsnew.json is the list FolioDex itself shows after an update (tools/build_release.py copies it here)
  function cmp(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var x=(+a[i]||0)-(+b[i]||0);if(x)return x}return 0}
  function entry(v){var d=D.createElement('div'),h=D.createElement('h3');d.className='rel';h.textContent='FolioDex '+v.version;d.appendChild(h);
-  ['de','en'].forEach(function(l){var u=D.createElement('ul');u.lang=l;(Array.isArray(v[l])&&v[l].length?v[l]:v.en).forEach(function(t){var li=D.createElement('li');li.textContent=String(t);u.appendChild(li)});d.appendChild(u)});return d}
+  ['en','de'].forEach(function(l){var u=D.createElement('ul');u.lang=l;(Array.isArray(v[l])&&v[l].length?v[l]:v.en).forEach(function(t){var li=D.createElement('li');li.textContent=String(t);u.appendChild(li)});d.appendChild(u)});return d}
  function news(ver){fetch('whatsnew.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(n){
   var l=(n&&Array.isArray(n.versions)?n.versions:[]).filter(function(v){return v&&/^\d+\.\d+\.\d+$/.test(v.version||'')&&Array.isArray(v.en)&&v.en.length&&cmp(v.version,ver)<=0}).sort(function(a,b){return cmp(b.version,a.version)});
   if(!l.length)return;$('newsNow').appendChild(entry(l[0]));l.slice(1).forEach(function(v){$('newsOldBox').appendChild(entry(v))});$('newsOld').hidden=l.length<2;$('news').hidden=false}).catch(function(){})}
