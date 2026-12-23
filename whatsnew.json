@@ -2,6 +2,17 @@
  "_about": "What changed in each version, newest first, in plain words for the people who use FolioDex. FolioDex shows the entries after an update (and in Settings > About), the download page shows the same list. Every published version needs its entry here, in English (en) and German (de).",
  "versions": [
   {
+   "version": "0.9.8",
+   "en": [
+    "German cards from the old sets (Jungle, Fossil, the Wizards promos …) now show the German card: where TCGdex has no German picture, FolioDex asks PokéWiki for it. Cards that showed an English picture look for theirs again by themselves.",
+    "Under such a picture the card window now says where it comes from. A wiki scan can be the other print of the card (the plain one instead of the holo): one click shows the English picture instead, another click brings the German one back."
+   ],
+   "de": [
+    "Deutsche Karten aus den alten Sets (Dschungel, Fossil, die Wizards-Promos …) zeigen jetzt die deutsche Karte: Wo TCGdex kein deutsches Bild hat, fragt FolioDex das PokéWiki. Karten, die bisher ein englisches Bild zeigten, suchen ihres von selbst neu.",
+    "Unter so einem Bild steht im Kartenfenster jetzt, woher es kommt. Ein Wiki-Scan kann der andere Druck der Karte sein (der normale statt der Holo): Ein Klick zeigt stattdessen das englische Bild, ein weiterer holt das deutsche zurück."
+   ]
+  },
+  {
    "version": "0.9.7",
    "en": [
     "New for graded cards: “Look up at PokeInvest” in the card window shows what copies at your grade sold for, and how many PSA has graded. FolioDex asks only when you click and keeps the answer on the card, with its date.",
