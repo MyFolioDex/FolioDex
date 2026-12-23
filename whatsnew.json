@@ -2,6 +2,19 @@
  "_about": "What changed in each version, newest first, in plain words for the people who use FolioDex. FolioDex shows the entries after an update (and in Settings > About), the download page shows the same list. Every published version needs its entry here, in English (en) and German (de).",
  "versions": [
   {
+   "version": "0.9.7",
+   "en": [
+    "New for graded cards: “Look up at PokeInvest” in the card window shows what copies at your grade sold for, and how many PSA has graded. FolioDex asks only when you click and keeps the answer on the card, with its date.",
+    "The price for your grade becomes the card's graded value by itself, unless you typed a value of your own. Your collection counts a graded card with this one value, not with the raw card price.",
+    "If you look up many cards, you can request your own free PokeInvest key right there with your e-mail address. The box explains what the key is for."
+   ],
+   "de": [
+    "Neu für gegradete Karten: „Bei PokeInvest nachsehen“ im Kartenfenster zeigt, wofür Exemplare mit deiner Note verkauft wurden und wie viele PSA gegradet hat. FolioDex fragt nur, wenn du klickst, und behält die Antwort mit Datum bei der Karte.",
+    "Der Preis für deine Note wird von selbst zum Graded-Wert der Karte, solange du keinen eigenen Wert eingetragen hast. Deine Sammlung zählt eine gegradete Karte mit genau diesem einen Wert, nicht mit dem Rohpreis.",
+    "Wer viele Karten nachsieht, kann dort mit seiner E-Mail-Adresse einen eigenen kostenlosen PokeInvest-Schlüssel anfordern. Im Kasten steht, wozu der Schlüssel dient."
+   ]
+  },
+  {
    "version": "0.9.6",
    "en": [
     "New: your own lists in My Collection, for example “For trade”, “To grade” or “For sale”. A card can be in several lists, and you choose how many of its copies belong to each.",
