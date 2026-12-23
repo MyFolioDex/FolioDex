@@ -2,6 +2,21 @@
  "_about": "What changed in each version, newest first, in plain words for the people who use FolioDex. FolioDex shows the entries after an update (and in Settings > About), the download page shows the same list. Every published version needs its entry here, in English (en) and German (de).",
  "versions": [
   {
+   "version": "0.9.6",
+   "en": [
+    "New: your own lists in My Collection, for example “For trade”, “To grade” or “For sale”. A card can be in several lists, and you choose how many of its copies belong to each.",
+    "Smart lists fill themselves from rules, for example all doubles or everything graded from 50 €. Make one with “+ Smart list”, next to “+ List”.",
+    "Your lists can go into the share file for friends, if you tick them there.",
+    "The FolioDex icon has new colours: dark blue, lilac and light blue, like the download page."
+   ],
+   "de": [
+    "Neu: eigene Listen in „Meine Sammlung“, zum Beispiel „Zum Tauschen“, „Zum Graden“ oder „Zum Verkauf“. Eine Karte kann in mehreren Listen sein, und du legst fest, wie viele ihrer Exemplare dazugehören.",
+    "Smarte Listen füllen sich selbst nach Regeln, zum Beispiel alle Doppelten oder alles Gegradete ab 50 €. Du legst sie mit „+ Smarte Liste“ an, gleich neben „+ Liste“.",
+    "Deine Listen können in die Teilen-Datei für Freunde, wenn du sie dort anhakst.",
+    "Das FolioDex-Symbol hat neue Farben: Dunkelblau, Lila und Hellblau, wie die Download-Seite."
+   ]
+  },
+  {
    "version": "0.9.5",
    "en": [
     "After an update FolioDex tells you what is new. The list is also in Settings > About FolioDex.",
