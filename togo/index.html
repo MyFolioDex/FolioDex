@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1728">
+<title>FolioDex to go</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+:root{color-scheme:dark;--pw:64px}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0f1728;color:#f3f5f8;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{padding:18px 16px 6px}h1{margin:0;font-size:22px;letter-spacing:-.01em}h1 i{font-style:normal;color:#b79cff}h1 small{font-size:15px;font-weight:400;color:#c5cde0;margin-left:8px}
+.sub{margin:4px 0 0;color:#c5cde0;font-size:14px}.age{margin:2px 0 0;color:#9aa6bd;font-size:13px}.age.old{color:#ffcf70}
+.home{display:inline-block;margin:10px 0 0;color:#7ae0ff;font-size:14px}
+:focus-visible{outline:2px solid #7ae0ff;outline-offset:2px}
+button,select,input{font:inherit}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#b79cff;color:#0f1728;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid #33425f;color:#c5cde0;font-weight:400}
+.note{margin:12px 16px 0;padding:12px 14px;border:1px solid #33425f;border-radius:12px;background:#17223a;font-size:14px;color:#c5cde0}
+.note b{color:#f3f5f8}.note.ok{border-color:#7ae0ff}.note.warn{border-color:#ffcf70}.note .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* only the tabs stay in place while scrolling; search, filters and the size are part of the page */
+.tabs{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:10px 16px;background:#0f1728;border-bottom:1px solid #26334f}
+.tabs button{flex:1 1 auto;min-height:44px;padding:0 8px;border:1px solid #33425f;border-radius:10px;background:transparent;color:#c5cde0;font-weight:600}
+.tabs button[aria-pressed=true]{background:#b79cff;border-color:#b79cff;color:#0f1728}.tabs b{font-weight:600;opacity:.75;margin-left:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}
+.opts input[type=search],.opts select{min-height:44px;border:1px solid #33425f;border-radius:10px;background:#17223a;color:#f3f5f8;padding:0 12px;min-width:0}
+.opts input[type=search]{flex:1 1 100%}.opts select{flex:1 1 0}.opts input::placeholder{color:#8a96ad}
+.size{flex:1 1 100%;display:flex;align-items:center;gap:12px;min-height:44px;color:#c5cde0;font-size:14px}.size input{flex:1;min-width:0;accent-color:#b79cff}
+.cnt{flex:1 1 100%;margin:0;color:#9aa6bd;font-size:13px;min-height:18px}
+ol{list-style:none;margin:0;padding:0}li{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;border-bottom:1px solid #1d2942}
+.pic{flex:none;width:var(--pw);height:calc(var(--pw) * 1.397);border-radius:calc(var(--pw) * .06);background:#1a2540;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.tx{flex:1;min-width:0}.tx b{font-weight:600;overflow-wrap:anywhere}.en{color:#9aa6bd;font-size:13px;margin-left:6px}
+.meta,.cp,.nt{display:block;font-size:13px;color:#c5cde0;overflow-wrap:anywhere}.meta{color:#9aa6bd}.nt{color:#9aa6bd;font-style:italic}
+.tag{display:inline-block;margin:3px 6px 0 0;padding:1px 7px;border-radius:999px;border:1px solid #33425f;font-size:12px;color:#c5cde0}.tag.hi{border-color:#b79cff;color:#d9cbff}.tag.own{border-color:#7ae0ff;color:#b9efff}
+.qty{flex:none;min-width:38px;text-align:right;font-weight:700;font-size:18px;color:#7ae0ff;font-variant-numeric:tabular-nums}
+.none{padding:22px 16px;color:#9aa6bd}
+.start{padding:6px 16px 0}.start h2{font-size:18px;margin:18px 0 8px}.start ol{list-style:decimal;padding-left:22px}.start li{display:list-item;padding:4px 0;border:0;color:#c5cde0}.start p{color:#c5cde0}
+footer{padding:22px 16px 30px;color:#8a96ad;font-size:12px}footer p{margin:0 0 10px}footer button{min-height:36px;padding:0 12px;border:1px solid #33425f;border-radius:8px;background:transparent;color:#c5cde0;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Folio<i>Dex</i><small id="tAppName">to go</small></h1>
+ <p class="sub" id="sub" hidden></p>
+ <p class="age" id="age" hidden></p>
+ <a class="home" id="home" rel="noopener" hidden></a>
+</header>
+<div id="notes" aria-live="polite"></div>
+
+<main id="app" hidden>
+ <div class="tabs" id="tabs">
+  <button type="button" data-tab="have" aria-pressed="true"><span id="tHave">Collection</span><b id="nHave"></b></button>
+  <button type="button" data-tab="want" aria-pressed="false"><span id="tWant">Wishlist</span><b id="nWant"></b></button>
+  <button type="button" data-tab="sealed" aria-pressed="false" id="tabSealed"><span>Sealed</span><b id="nSealed"></b></button>
+ </div>
+ <div class="opts">
+  <input type="search" id="q" autocomplete="off">
+  <select id="fl"></select>
+  <select id="so"><option value="a" id="oA"></option><option value="b" id="oB"></option></select>
+  <label class="size"><span id="tSize">Picture size</span><input type="range" id="sz" min="40" max="170" step="2" value="64"></label>
+  <p class="cnt" id="cnt"></p>
+ </div>
+ <section id="have"><ol></ol><p class="none" hidden></p></section>
+ <section id="want" hidden><ol></ol><p class="none" hidden></p></section>
+ <section id="sealed" hidden><ol></ol><p class="none" hidden></p></section>
+</main>
+
+<main class="start" id="start" hidden>
+ <h2 id="sH"></h2>
+ <ol><li id="s1"></li><li id="s2"></li><li id="s3"></li></ol>
+ <p id="sP"></p>
+ <p><button type="button" class="btn" id="inst" hidden></button></p>
+</main>
+
+<footer>
+ <p id="fPriv"></p>
+ <p id="fPic"></p>
+ <button type="button" id="del" hidden></button>
+</footer>
+
+<script>
+(function(){'use strict';
+var d=document,R=d.documentElement,$=function(i){return d.getElementById(i)};
+/* a collection is taken only from a window whose address lies in a home network: FolioDex on the user's own computer */
+var HOMEADDR=/^https?:\/\/(localhost|127(?:\.\d{1,3}){3}|10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])(?:\.\d{1,3}){2}|169\.254(?:\.\d{1,3}){2}|\[::1\]|[a-z0-9-]+(?:\.local)?)(?::\d{1,5})?$/i;
+var PICADDR=/^https:\/\/[^\s"'<>\\]+$/,KIND={cp:'cp',tag:'tag',hi:'tag hi',own:'tag own',nt:'nt'};
+var TX={en:{app:'to go',have:'Collection',want:'Wishlist',search:'Name, set or number',all:'All cards',sa:'Sorted by name',sb:'Sorted by set and number',size:'Picture size',none:'Nothing found.',
+  cards:'cards',copies:'copies',items:'products',of:'of',asof:'as of',d0:'Put on this phone today',d1:'Put on this phone yesterday',dn:'Put on this phone {n} days ago',old:' – your collection may have changed since',
+  home:'At home? Open FolioDex',sH:'Your collection, with you',s1:'At home, start FolioDex on your computer and connect this phone (Settings, “Phone or tablet at home”, QR code).',
+  s2:'In FolioDex on the phone, tap “Put on this phone” in the bar at the top.',s3:'Put this page on your home screen. From then on it opens anywhere, without Wi-Fi.',
+  sP:'This page is for looking things up. You change your collection in FolioDex.',inst:'Add to home screen',instHint:'Tip: put this page on your home screen (browser menu, “Add to Home screen” or “Install app”). Then it opens like an app, without a network.',
+  got:'Your collection is on this phone now.',gotN:'{a} cards, {b} on the wishlist.',wait:'Waiting for your collection from FolioDex …',lost:'No collection arrived. Go back to FolioDex and tap “Put on this phone” again.',
+  link:'Take over the collection from this link?',take:'Take over',skip:'No',bad:'This link holds no collection that can be read.',full:'The collection could not be stored on this phone.',
+  priv:'Your collection is stored only on this device, in this browser. It is not sent to this website or anywhere else.',pic:'Card pictures load only while the phone is online.',del:'Remove the collection from this device',delQ:'Remove the collection from this device? In FolioDex nothing changes.'},
+ de:{app:'unterwegs',have:'Sammlung',want:'Wunschliste',search:'Name, Set oder Nummer',all:'Alle Karten',sa:'Nach Name sortiert',sb:'Nach Set und Nummer sortiert',size:'Bildgröße',none:'Nichts gefunden.',
+  cards:'Karten',copies:'Exemplare',items:'Produkte',of:'von',asof:'Stand',d0:'Heute aufs Handy übertragen',d1:'Gestern aufs Handy übertragen',dn:'Vor {n} Tagen aufs Handy übertragen',old:' – deine Sammlung kann sich seitdem geändert haben',
+  home:'Zu Hause? FolioDex öffnen',sH:'Deine Sammlung, immer dabei',s1:'Starte zu Hause FolioDex am Computer und verbinde dieses Handy (Einstellungen, „Handy oder Tablet zu Hause“, QR-Code).',
+  s2:'Tippe in FolioDex am Handy oben in der Leiste auf „Aufs Handy übertragen“.',s3:'Lege diese Seite auf den Startbildschirm. Danach öffnet sie überall, auch ohne WLAN.',
+  sP:'Diese Seite ist zum Nachsehen. Deine Sammlung änderst du in FolioDex.',inst:'Zum Startbildschirm hinzufügen',instHint:'Tipp: Lege diese Seite auf den Startbildschirm (Browser-Menü, „Zum Startbildschirm hinzufügen“ oder „App installieren“). Dann öffnet sie wie eine App, auch ohne Netz.',
+  got:'Deine Sammlung ist jetzt auf diesem Handy.',gotN:'{a} Karten, {b} auf der Wunschliste.',wait:'Warte auf deine Sammlung aus FolioDex …',lost:'Es ist keine Sammlung angekommen. Geh zurück zu FolioDex und tippe noch einmal auf „Aufs Handy übertragen“.',
+  link:'Sammlung aus diesem Link übernehmen?',take:'Übernehmen',skip:'Nein',bad:'Dieser Link enthält keine lesbare Sammlung.',full:'Die Sammlung konnte auf diesem Handy nicht gespeichert werden.',
+  priv:'Deine Sammlung liegt nur auf diesem Gerät, in diesem Browser. Sie wird weder an diese Website noch an jemand anderen gesendet.',pic:'Kartenbilder laden nur, wenn das Handy online ist.',del:'Sammlung von diesem Gerät entfernen',delQ:'Sammlung von diesem Gerät entfernen? In FolioDex ändert sich nichts.'}};
+var lang=String(navigator.language||'en').slice(0,2).toLowerCase()==='de'?'de':'en',M=null,tab='have',installEv=null;
+function t(k){return TX[lang][k]||TX.en[k]||k}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s}
+function pref(k,v){try{if(v===undefined)return localStorage.getItem('fdx.togo.'+k);localStorage.setItem('fdx.togo.'+k,String(v))}catch(e){}return null}
+var standalone=false;try{standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+
+/* ---- storage on this device ---- */
+function db(){return new Promise(function(res,rej){var q=indexedDB.open('fdx-togo',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
+function dbDo(mode,fn){return db().then(function(x){return new Promise(function(res,rej){var tx=x.transaction('kv',mode),r=fn(tx.objectStore('kv'));tx.oncomplete=function(){res(r&&r.result)};tx.onerror=tx.onabort=function(){rej(tx.error)}})})}
+function dbGet(k){return dbDo('readonly',function(s){return s.get(k)})}
+function dbSet(k,v){return dbDo('readwrite',function(s){return s.put(v,k)})}
+function dbDel(k){return dbDo('readwrite',function(s){return s.delete(k)})}
+
+/* ---- what arrives is data, never markup: every field is cut to size and checked before it is kept ---- */
+function str(x,n){return typeof x==='string'?x.slice(0,n):typeof x==='number'&&isFinite(x)?String(x):''}
+function cleanRow(r){if(!r||typeof r!=='object')return null;var c=[],i,x,p=str(r.p,1000);
+ if(Array.isArray(r.c))for(i=0;i<r.c.length&&c.length<60;i++){x=r.c[i];if(Array.isArray(x)&&KIND.hasOwnProperty(x[0])&&typeof x[1]==='string'&&x[1])c.push([x[0],x[1].slice(0,600)])}
+ var n=str(r.n,300);if(!n)return null;
+ return{n:n,e:str(r.e,300),m:str(r.m,300),s:str(r.s,2000),q:Math.max(0,Math.min(99999,Math.floor(+r.q||0))),a:+r.a||0,b:+r.b||0,p:PICADDR.test(p)?p:'',
+  l:Array.isArray(r.l)?r.l.filter(function(v){return typeof v==='number'&&v>=0&&v<500&&Math.floor(v)===v}).slice(0,200):[],c:c}}
+function clean(m){if(!m||typeof m!=='object'||m.v!==1)return null;var now=Date.now(),at=+m.at,home=str(m.home,200).replace(/\/+$/,'');
+ var o={v:1,at:at>0&&at<now+864e5?at:now,lang:m.lang==='de'?'de':'en',who:str(m.who,80),home:HOMEADDR.test(home)?home+'/':'',lists:[],have:[],want:[],sealed:[]};
+ (Array.isArray(m.lists)?m.lists:[]).slice(0,500).forEach(function(x){o.lists.push(str(x,120))});
+ ['have','want','sealed'].forEach(function(k){var a=Array.isArray(m[k])?m[k]:[],i,r;for(i=0;i<a.length&&o[k].length<30000;i++){r=cleanRow(a[i]);if(r)o[k].push(r)}});return o}
+
+/* ---- showing it ---- */
+function note(cls,html,key){var n=$('notes'),old=key&&n.querySelector('[data-k="'+key+'"]');if(old)old.remove();if(!html)return null;var e=d.createElement('div');e.className='note '+cls;if(key)e.setAttribute('data-k',key);e.innerHTML=html;n.appendChild(e);return e}
+var sharp=false;/* large pictures take TCGdex's sharper file */
+function bigPic(p){return sharp&&/^https:\/\/assets\.tcgdex\.net\/.+\/low\.(webp|png)$/.test(p)?p.replace(/\/low\.(webp|png)$/,'/high.$1'):p}
+function li(r){var h='<li data-s="'+esc(r.s||norm(r.n+' '+r.e+' '+r.m))+'" data-n="'+(r.q||1)+'" data-a="'+r.a+'" data-b="'+r.b+'"'+(r.l.length?' data-l=" '+r.l.map(function(i){return'l'+i}).join(' ')+' "':'')+'><span class="pic">'+(r.p?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(bigPic(r.p))+'">':'')+'</span><div class="tx"><b>'+esc(r.n)+'</b>'+(r.e?'<small class="en">'+esc(r.e)+'</small>':'')+'<span class="meta">'+esc(r.m)+'</span>';
+ r.c.forEach(function(x){h+='<span class="'+KIND[x[0]]+'">'+esc(x[1])+'</span>'});return h+'</div>'+(r.q?'<span class="qty">'+r.q+'×</span>':'')+'</li>'}
+function fill(k){var sec=$(k),key=$('so').value==='b'?'b':'a',rows=M[k].slice().sort(function(x,y){return x[key]-y[key]});sec.querySelector('ol').innerHTML=rows.map(li).join('')}
+function run(){if(!M)return;var w=norm($('q').value).split(/\s+/),l=tab==='have'?$('fl').value:'',sec=$(tab),rows=sec.getElementsByTagName('li'),n=0,c=0,i,k,e,s,ok,U=tab==='sealed'?t('items'):t('cards');
+ for(i=0;i<rows.length;i++){e=rows[i];s=e.getAttribute('data-s')||'';ok=true;for(k=0;k<w.length;k++)if(w[k]&&s.indexOf(w[k])<0){ok=false;break}
+  if(ok&&l&&(e.getAttribute('data-l')||'').indexOf(' '+l+' ')<0)ok=false;e.hidden=!ok;if(ok){n++;c+=+e.getAttribute('data-n')||1}}
+ sec.querySelector('.none').hidden=n>0;$('cnt').textContent=n<rows.length?n+' '+t('of')+' '+rows.length+' '+U:tab==='have'?n+' '+U+' \u00b7 '+c+' '+t('copies'):n+' '+U}
+function show(x){if(x==='sealed'&&(!M||!M.sealed.length))x='have';tab=x;['have','want','sealed'].forEach(function(k){$(k).hidden=k!==x});
+ [].forEach.call($('tabs').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tab')===x))});$('fl').hidden=x!=='have'||!M.lists.length;pref('tab',x);run()}
+function age(){var a=$('age'),dy=Math.floor((Date.now()-M.at)/864e5);if(dy<0)dy=0;a.hidden=false;a.textContent=(dy<1?t('d0'):dy<2?t('d1'):t('dn').replace('{n}',dy))+(dy>=14?t('old'):'');a.className=dy>=14?'age old':'age'}
+function texts(){R.lang=lang;d.title='FolioDex '+t('app');$('tAppName').textContent=t('app');$('tHave').textContent=t('have');$('tWant').textContent=t('want');$('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));
+ $('oA').textContent=t('sa');$('oB').textContent=t('sb');$('tSize').textContent=t('size');$('sH').textContent=t('sH');$('s1').textContent=t('s1');$('s2').textContent=t('s2');$('s3').textContent=t('s3');$('sP').textContent=t('sP');
+ $('inst').textContent=t('inst');$('fPriv').textContent=t('priv');$('fPic').textContent=t('pic');$('del').textContent=t('del');[].forEach.call(d.querySelectorAll('.none'),function(e){e.textContent=t('none')})}
+function render(){var has=!!M;if(has)lang=M.lang;texts();$('app').hidden=!has;$('start').hidden=has;$('del').hidden=!has;$('fPic').hidden=!has;$('sub').hidden=$('age').hidden=!has;$('home').hidden=!(has&&M.home);
+ $('s3').hidden=standalone;if(!has)return;
+ $('sub').textContent=(M.who?M.who+' \u00b7 ':'')+t('asof')+' '+new Date(M.at).toLocaleString(lang==='de'?'de-DE':'en-GB',{dateStyle:'medium',timeStyle:'short'});age();
+ if(M.home){$('home').href=M.home;$('home').textContent=t('home')}
+ $('nHave').textContent=M.have.length;$('nWant').textContent=M.want.length;$('nSealed').textContent=M.sealed.length;$('tabSealed').hidden=!M.sealed.length;
+ $('fl').innerHTML='<option value="">'+esc(t('all'))+'</option>'+M.lists.map(function(x,i){return'<option value="l'+i+'">'+esc(x)+'</option>'}).join('');
+ ['have','want','sealed'].forEach(fill);show(pref('tab')||'have')}
+function size(v,save){v=Math.max(40,Math.min(170,+v||64));R.style.setProperty('--pw',v+'px');$('sz').value=v;if(!save)return;pref('size',v);if(sharp!==(v>=120)){sharp=v>=120;if(M){['have','want','sealed'].forEach(fill);run()}}}
+
+/* ---- taking a collection over ---- */
+function keep(m,how){return dbSet('data',m).then(function(){M=m;render();note('',null,'wait');note('ok','<b>'+esc(t('got'))+'</b> '+esc(t('gotN').replace('{a}',m.have.length).replace('{b}',m.want.length))+(standalone?'':'<br>'+esc(t('instHint'))),'got');
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}window.scrollTo(0,0);return true},function(){note('warn',esc(t('full')),'got');return false})}
+var busy=false;
+addEventListener('message',function(e){var x=e.data;if(!x||typeof x!=='object'||!HOMEADDR.test(String(e.origin)))return;
+ if(x.fdx==='togo-hello'){try{e.source.postMessage({fdx:'togo-ready'},e.origin)}catch(err){}return}
+ if(x.fdx!=='togo'||busy)return;var m=clean(x.data);if(!m)return;busy=true;
+ keep(m).then(function(ok){busy=false;if(ok)try{e.source.postMessage({fdx:'togo-ack',cards:m.have.length},e.origin)}catch(err){}})});
+function fromLink(b){var bin;try{bin=atob(b.replace(/-/g,'+').replace(/_/g,'/'))}catch(e){return Promise.reject(e)}var u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(function(s){var m=clean(JSON.parse(s));if(!m)throw new Error('empty');return m})}
+function hash(){var h=location.hash||'';
+ if(h.indexOf('#d=')===0){try{history.replaceState(null,'',location.pathname)}catch(e){}
+  fromLink(h.slice(3)).then(function(m){var n=note('warn','<b>'+esc(t('link'))+'</b> '+esc(t('gotN').replace('{a}',m.have.length).replace('{b}',m.want.length))+'<div class="row"><button type="button" class="btn" data-take>'+esc(t('take'))+'</button><button type="button" class="btn ghost" data-skip>'+esc(t('skip'))+'</button></div>','link');
+   n.querySelector('[data-take]').onclick=function(){note('',null,'link');keep(m)};n.querySelector('[data-skip]').onclick=function(){note('',null,'link')}},function(){note('warn',esc(t('bad')),'link')})}
+ else if(h==='#rx'){try{history.replaceState(null,'',location.pathname)}catch(e){}note('',esc(t('wait')),'wait');
+  setTimeout(function(){if($('notes').querySelector('[data-k="wait"]'))note('warn',esc(t('lost')),'wait')},20000)}}
+
+/* ---- start ---- */
+$('tabs').addEventListener('click',function(e){var b=e.target;while(b&&b.tagName!=='BUTTON')b=b.parentNode;if(b&&b.getAttribute)show(b.getAttribute('data-tab'))});
+$('q').addEventListener('input',run);$('fl').addEventListener('change',run);
+$('so').addEventListener('change',function(){pref('sort',$('so').value);if(M){['have','want','sealed'].forEach(fill);run()}});
+$('sz').addEventListener('input',function(){size($('sz').value,false)});$('sz').addEventListener('change',function(){size($('sz').value,true)});
+$('del').addEventListener('click',function(){if(!confirm(t('delQ')))return;dbDel('data').then(function(){M=null;note('',null,'got');render()})});
+d.addEventListener('error',function(e){var x=e.target;if(x&&x.tagName==='IMG')x.style.visibility='hidden'},true);
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEv=e;$('inst').hidden=false});
+$('inst').addEventListener('click',function(){if(installEv){installEv.prompt();installEv=null;$('inst').hidden=true}});
+if(pref('sort')==='b')$('so').value='b';sharp=(+pref('size')||64)>=120;size(pref('size')||64,false);texts();
+dbGet('data').then(function(v){M=clean(v)},function(){M=null}).then(function(){render();hash()});
+addEventListener('hashchange',hash);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
