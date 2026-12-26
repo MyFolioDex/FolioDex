@@ -2,6 +2,25 @@
  "_about": "What changed in each version, newest first, in plain words for the people who use FolioDex. FolioDex shows the entries after an update (and in Settings > About), the download page shows the same list. Every published version needs its entry here, in English (en) and German (de).",
  "versions": [
   {
+   "version": "0.9.9",
+   "en": [
+    "New: “Collection to go” in Settings saves your collection and your wishlist as one file for your phone. Open it in a shop or at a fair to check what you already have, with search, your lists and sorting. It needs no Wi-Fi and FolioDex does not have to run. It is a copy to look things up; after changes, save a new one.",
+    "Easier on the phone: connect it at home and tap “Put on this phone” in the bar at the top. Your collection goes into FolioDex to go, a small page you put on the home screen once. From then on one tap opens your collection anywhere, without Wi-Fi. It stays on the phone; it is not uploaded.",
+    "FolioDex to go shows collection, wishlist and sealed products in their own tabs, with search, your lists, sorting and an adjustable picture size.",
+    "FolioDex on the phone tells you when the copy on the phone is out of date because your collection has changed. One tap brings the current one over.",
+    "FolioDex on the phone: in My Collection and the wishlist the bar with search and filters stays at the top of the page and scrolls away instead of filling the screen. Only the two rows of tabs stay in place. You see several cards instead of one.",
+    "Card size is back in the bar itself (no longer under “⋯”). On a phone the pictures in the list start a little larger, and the cards view shows two cards side by side."
+   ],
+   "de": [
+    "Neu: „Sammlung zum Mitnehmen“ in den Einstellungen speichert deine Sammlung und deine Wunschliste als eine Datei fürs Handy. Öffne sie im Laden oder auf einer Messe und sieh nach, was du schon hast, mit Suche, deinen Listen und Sortierung. Sie braucht kein WLAN, und FolioDex muss nicht laufen. Es ist eine Kopie zum Nachsehen; nach Änderungen speicherst du eine neue.",
+    "Einfacher am Handy: Verbinde es zu Hause und tippe oben in der Leiste auf „Aufs Handy übertragen“. Deine Sammlung kommt in FolioDex unterwegs, eine kleine Seite, die du einmal auf den Startbildschirm legst. Danach öffnet ein Tipp deine Sammlung überall, auch ohne WLAN. Sie bleibt auf dem Handy; sie wird nicht hochgeladen.",
+    "FolioDex unterwegs zeigt Sammlung, Wunschliste und Sealed-Produkte in eigenen Reitern, mit Suche, deinen Listen, Sortierung und einstellbarer Bildgröße.",
+    "FolioDex am Handy meldet, wenn die Kopie auf dem Handy veraltet ist, weil sich deine Sammlung geändert hat. Ein Tipp überträgt die aktuelle.",
+    "FolioDex am Handy: In „Meine Sammlung“ und der Wunschliste bleibt die Leiste mit Suche und Filtern oben auf der Seite und scrollt weg, statt den Bildschirm zu füllen. Oben bleiben nur die beiden Reiter-Zeilen stehen. So siehst du mehrere Karten statt einer.",
+    "Die Kartengröße stellst du wieder direkt in der Leiste ein (nicht mehr unter „⋯“). Auf dem Handy sind die Bilder in der Liste von Anfang an etwas größer, und die Kartenansicht zeigt zwei Karten nebeneinander."
+   ]
+  },
+  {
    "version": "0.9.8",
    "en": [
     "German cards from the old sets (Jungle, Fossil, the Wizards promos …) now show the German card: where TCGdex has no German picture, FolioDex asks PokéWiki for it. Cards that showed an English picture look for theirs again by themselves.",

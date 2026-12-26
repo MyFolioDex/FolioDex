@@ -78,6 +78,7 @@ footer{padding:22px 16px 30px;color:#8a96ad;font-size:12px}footer p{margin:0 0 1
 </main>
 
 <footer>
+ <p id="fRo" hidden></p>
  <p id="fPriv"></p>
  <p id="fPic"></p>
  <button type="button" id="del" hidden></button>
@@ -93,7 +94,7 @@ var TX={en:{app:'to go',have:'Collection',want:'Wishlist',search:'Name, set or n
   cards:'cards',copies:'copies',items:'products',of:'of',asof:'as of',d0:'Put on this phone today',d1:'Put on this phone yesterday',dn:'Put on this phone {n} days ago',old:' – your collection may have changed since',
   home:'At home? Open FolioDex',sH:'Your collection, with you',s1:'At home, start FolioDex on your computer and connect this phone (Settings, “Phone or tablet at home”, QR code).',
   s2:'In FolioDex on the phone, tap “Put on this phone” in the bar at the top.',s3:'Put this page on your home screen. From then on it opens anywhere, without Wi-Fi.',
-  sP:'This page is for looking things up. You change your collection in FolioDex.',inst:'Add to home screen',instHint:'Tip: put this page on your home screen (browser menu, “Add to Home screen” or “Install app”). Then it opens like an app, without a network.',
+  sP:'Away from home this page is a picture of your collection, as it was when you last put it on the phone. It is for looking things up. Adding and changing cards, prices, scanning, binders and everything else are in FolioDex at home.',ro:'A picture of your collection from the last transfer, to look things up. Adding and changing cards, prices, scanning and binders are in FolioDex at home.',inst:'Add to home screen',instHint:'Tip: put this page on your home screen (browser menu, “Add to Home screen” or “Install app”). Then it opens like an app, without a network.',
   got:'Your collection is on this phone now.',gotN:'{a} cards, {b} on the wishlist.',wait:'Waiting for your collection from FolioDex …',lost:'No collection arrived. Go back to FolioDex and tap “Put on this phone” again.',
   link:'Take over the collection from this link?',take:'Take over',skip:'No',bad:'This link holds no collection that can be read.',full:'The collection could not be stored on this phone.',
   priv:'Your collection is stored only on this device, in this browser. It is not sent to this website or anywhere else.',pic:'Card pictures load only while the phone is online.',del:'Remove the collection from this device',delQ:'Remove the collection from this device? In FolioDex nothing changes.'},
@@ -101,7 +102,7 @@ var TX={en:{app:'to go',have:'Collection',want:'Wishlist',search:'Name, set or n
   cards:'Karten',copies:'Exemplare',items:'Produkte',of:'von',asof:'Stand',d0:'Heute aufs Handy übertragen',d1:'Gestern aufs Handy übertragen',dn:'Vor {n} Tagen aufs Handy übertragen',old:' – deine Sammlung kann sich seitdem geändert haben',
   home:'Zu Hause? FolioDex öffnen',sH:'Deine Sammlung, immer dabei',s1:'Starte zu Hause FolioDex am Computer und verbinde dieses Handy (Einstellungen, „Handy oder Tablet zu Hause“, QR-Code).',
   s2:'Tippe in FolioDex am Handy oben in der Leiste auf „Aufs Handy übertragen“.',s3:'Lege diese Seite auf den Startbildschirm. Danach öffnet sie überall, auch ohne WLAN.',
-  sP:'Diese Seite ist zum Nachsehen. Deine Sammlung änderst du in FolioDex.',inst:'Zum Startbildschirm hinzufügen',instHint:'Tipp: Lege diese Seite auf den Startbildschirm (Browser-Menü, „Zum Startbildschirm hinzufügen“ oder „App installieren“). Dann öffnet sie wie eine App, auch ohne Netz.',
+  sP:'Unterwegs ist diese Seite eine Abbildung deiner Sammlung, so wie sie beim letzten Übertragen war. Sie ist zum Nachsehen. Karten hinzufügen und ändern, Preise, Scannen, Binder und alles andere gibt es in FolioDex zu Hause.',ro:'Eine Abbildung deiner Sammlung vom letzten Übertragen, zum Nachsehen. Karten hinzufügen und ändern, Preise, Scannen und Binder gibt es in FolioDex zu Hause.',inst:'Zum Startbildschirm hinzufügen',instHint:'Tipp: Lege diese Seite auf den Startbildschirm (Browser-Menü, „Zum Startbildschirm hinzufügen“ oder „App installieren“). Dann öffnet sie wie eine App, auch ohne Netz.',
   got:'Deine Sammlung ist jetzt auf diesem Handy.',gotN:'{a} Karten, {b} auf der Wunschliste.',wait:'Warte auf deine Sammlung aus FolioDex …',lost:'Es ist keine Sammlung angekommen. Geh zurück zu FolioDex und tippe noch einmal auf „Aufs Handy übertragen“.',
   link:'Sammlung aus diesem Link übernehmen?',take:'Übernehmen',skip:'Nein',bad:'Dieser Link enthält keine lesbare Sammlung.',full:'Die Sammlung konnte auf diesem Handy nicht gespeichert werden.',
   priv:'Deine Sammlung liegt nur auf diesem Gerät, in diesem Browser. Sie wird weder an diese Website noch an jemand anderen gesendet.',pic:'Kartenbilder laden nur, wenn das Handy online ist.',del:'Sammlung von diesem Gerät entfernen',delQ:'Sammlung von diesem Gerät entfernen? In FolioDex ändert sich nichts.'}};
@@ -147,8 +148,8 @@ function show(x){if(x==='sealed'&&(!M||!M.sealed.length))x='have';tab=x;['have',
 function age(){var a=$('age'),dy=Math.floor((Date.now()-M.at)/864e5);if(dy<0)dy=0;a.hidden=false;a.textContent=(dy<1?t('d0'):dy<2?t('d1'):t('dn').replace('{n}',dy))+(dy>=14?t('old'):'');a.className=dy>=14?'age old':'age'}
 function texts(){R.lang=lang;d.title='FolioDex '+t('app');$('tAppName').textContent=t('app');$('tHave').textContent=t('have');$('tWant').textContent=t('want');$('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));
  $('oA').textContent=t('sa');$('oB').textContent=t('sb');$('tSize').textContent=t('size');$('sH').textContent=t('sH');$('s1').textContent=t('s1');$('s2').textContent=t('s2');$('s3').textContent=t('s3');$('sP').textContent=t('sP');
- $('inst').textContent=t('inst');$('fPriv').textContent=t('priv');$('fPic').textContent=t('pic');$('del').textContent=t('del');[].forEach.call(d.querySelectorAll('.none'),function(e){e.textContent=t('none')})}
-function render(){var has=!!M;if(has)lang=M.lang;texts();$('app').hidden=!has;$('start').hidden=has;$('del').hidden=!has;$('fPic').hidden=!has;$('sub').hidden=$('age').hidden=!has;$('home').hidden=!(has&&M.home);
+ $('inst').textContent=t('inst');$('fRo').textContent=t('ro');$('fPriv').textContent=t('priv');$('fPic').textContent=t('pic');$('del').textContent=t('del');[].forEach.call(d.querySelectorAll('.none'),function(e){e.textContent=t('none')})}
+function render(){var has=!!M;if(has)lang=M.lang;texts();$('app').hidden=!has;$('start').hidden=has;$('del').hidden=!has;$('fPic').hidden=!has;$('fRo').hidden=!has;$('sub').hidden=$('age').hidden=!has;$('home').hidden=!(has&&M.home);
  $('s3').hidden=standalone;if(!has)return;
  $('sub').textContent=(M.who?M.who+' \u00b7 ':'')+t('asof')+' '+new Date(M.at).toLocaleString(lang==='de'?'de-DE':'en-GB',{dateStyle:'medium',timeStyle:'short'});age();
  if(M.home){$('home').href=M.home;$('home').textContent=t('home')}
